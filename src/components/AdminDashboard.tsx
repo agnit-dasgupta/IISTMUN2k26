@@ -1106,14 +1106,15 @@ export default function AdminDashboard() {
   useEffect(() => {
     if (!isAdmin) return;
 
+    const isSameFirstRoundRecord = (a: FirstRoundRegistrationDetails, b: FirstRoundRegistrationDetails) => {
+      if (a.id && b.id) return a.id === b.id;
+      return Boolean(a.uid && b.uid && a.uid === b.uid && a.name === b.name);
+    };
+
     const mergeFirstRoundRecords = (baseList: FirstRoundRegistrationDetails[], backupList: any[] = []) => {
       const deduplicated: FirstRoundRegistrationDetails[] = [];
       baseList.forEach((b) => {
-        const alreadyExists = deduplicated.some((c) =>
-          (c.id && b.id && c.id === b.id) ||
-          (c.uid && b.uid && c.uid === b.uid && c.name === b.name)
-        );
-        if (!alreadyExists) {
+        if (!deduplicated.some((c) => isSameFirstRoundRecord(c, b))) {
           deduplicated.push(b);
         }
       });
@@ -1121,14 +1122,15 @@ export default function AdminDashboard() {
       const combined = [...deduplicated];
 
       backupList.forEach((b) => {
-        if (!combined.some((c) => (c.id && c.id === b.id) || (c.uid && c.uid === b.id) || (c.userId && c.userId === b.userId))) {
-          combined.push(b as FirstRoundRegistrationDetails);
+        const candidate = b as FirstRoundRegistrationDetails;
+        if (!combined.some((c) => isSameFirstRoundRecord(c, candidate))) {
+          combined.push(candidate);
         }
       });
 
       combined.sort((a, b) => {
-        const timeA = new Date(a.timestamp || 0).getTime();
-        const timeB = new Date(b.timestamp || 0).getTime();
+        const timeA = new Date(a.timestamp || a.createdAt || 0).getTime();
+        const timeB = new Date(b.timestamp || b.createdAt || 0).getTime();
         return timeB - timeA;
       });
 
@@ -2182,74 +2184,179 @@ export default function AdminDashboard() {
       return;
     }
 
-    const dataToExport = list.map((r, idx) => ({
-      "Sl. No": idx + 1,
-      "Ticket ID": r.id || r.uid || "",
-      "Delegate Name": r.name || "",
-      "Email Address": r.email || "",
-      "Phone / WhatsApp": r.phone || "",
-      "Aadhaar / Passport": r.aadharNumber || "",
-      "Gender": r.gender || "",
-      "Date of Birth": r.dob || "",
-      "City & State": r.cityState || "",
-      "College / University": r.institution || "",
-      "Course / Degree": r.course || "",
-      "Year of Study": r.yearOfStudy || "",
-      "Roll / Student No": r.rollNumber || "",
-      "Campus Ambassador Code": r.campusAmbassadorCode || "NONE",
-      "Emergency Contact Name": r.emergencyContactName || "",
-      "Emergency Contact Relation": r.emergencyContactRelation || "",
-      "Emergency Contact Phone": r.emergencyContactPhone || "",
-      "MUN Experience": r.munExperience || "",
-      "Past MUN Details": r.pastMunDetails || "",
-      "Pref 1 Committee": (r.pref1Committee || "").toUpperCase(),
-      "Pref 1 Portfolios (All 5)": (r.pref1Portfolios && r.pref1Portfolios.length > 0) ? r.pref1Portfolios.join("; ") : (r.pref1Country || ""),
-      "Pref 1 - Portfolio 1 (Top Choice)": r.pref1Portfolios?.[0] || r.pref1Country || "",
-      "Pref 1 - Portfolio 2": r.pref1Portfolios?.[1] || "",
-      "Pref 1 - Portfolio 3": r.pref1Portfolios?.[2] || "",
-      "Pref 1 - Portfolio 4": r.pref1Portfolios?.[3] || "",
-      "Pref 1 - Portfolio 5": r.pref1Portfolios?.[4] || "",
-      "Pref 2 Committee": (r.pref2Committee || "").toUpperCase(),
-      "Pref 2 Portfolios (All 5)": (r.pref2Portfolios && r.pref2Portfolios.length > 0) ? r.pref2Portfolios.join("; ") : (r.pref2Country || ""),
-      "Pref 2 - Portfolio 1": r.pref2Portfolios?.[0] || r.pref2Country || "",
-      "Pref 2 - Portfolio 2": r.pref2Portfolios?.[1] || "",
-      "Pref 2 - Portfolio 3": r.pref2Portfolios?.[2] || "",
-      "Pref 2 - Portfolio 4": r.pref2Portfolios?.[3] || "",
-      "Pref 2 - Portfolio 5": r.pref2Portfolios?.[4] || "",
-      "Pref 3 Committee": (r.pref3Committee || "").toUpperCase(),
-      "Pref 3 Portfolios (All 5)": (r.pref3Portfolios && r.pref3Portfolios.length > 0) ? r.pref3Portfolios.join("; ") : (r.pref3Country || ""),
-      "Pref 3 - Portfolio 1": r.pref3Portfolios?.[0] || r.pref3Country || "",
-      "Pref 3 - Portfolio 2": r.pref3Portfolios?.[1] || "",
-      "Pref 3 - Portfolio 3": r.pref3Portfolios?.[2] || "",
-      "Pref 3 - Portfolio 4": r.pref3Portfolios?.[3] || "",
-      "Pref 3 - Portfolio 5": r.pref3Portfolios?.[4] || "",
-      "Total Portfolios Selected": (r.preferences?.length) || ((r.pref1Portfolios?.length || 0) + (r.pref2Portfolios?.length || 0) + (r.pref3Portfolios?.length || 0)) || (r.pref1Country ? 3 : 0),
-      "15 Portfolios Priority Sequence": (r.preferences && r.preferences.length > 0)
-        ? r.preferences.map(p => `[#${p.rank}] ${p.committee.toUpperCase()}: ${p.country}`).join(" | ")
+    const formatExcelFileField = (url?: string, fileName?: string, fallbackLabel = "Attached File") => {
+      if (!url) return "N/A";
+      // Excel cells fail or corrupt if string length exceeds 32,767 chars (e.g. inline base64 data URIs)
+      if (url.startsWith("data:") || url.length > 32000) {
+        return fileName ? `Attached (${fileName})` : fallbackLabel;
+      }
+      return url;
+    };
+
+    const dataToExport = list.map((r, idx) => {
+      const normalizedComms = getFirstRoundNormalizedCommittees(r);
+      const p1 = normalizedComms[0];
+      const p2 = normalizedComms[1];
+      const p3 = normalizedComms[2];
+
+      const p1Ports = (r.pref1Portfolios && r.pref1Portfolios.length > 0)
+        ? r.pref1Portfolios
+        : (p1?.portfolios && p1.portfolios.length > 0 ? p1.portfolios : (r.pref1Country ? [r.pref1Country] : []));
+      const p2Ports = (r.pref2Portfolios && r.pref2Portfolios.length > 0)
+        ? r.pref2Portfolios
+        : (p2?.portfolios && p2.portfolios.length > 0 ? p2.portfolios : (r.pref2Country ? [r.pref2Country] : []));
+      const p3Ports = (r.pref3Portfolios && r.pref3Portfolios.length > 0)
+        ? r.pref3Portfolios
+        : (p3?.portfolios && p3.portfolios.length > 0 ? p3.portfolios : (r.pref3Country ? [r.pref3Country] : []));
+
+      const p1Comm = (r.pref1Committee || p1?.committee || "").toUpperCase();
+      const p2Comm = (r.pref2Committee || p2?.committee || "").toUpperCase();
+      const p3Comm = (r.pref3Committee || p3?.committee || "").toUpperCase();
+
+      const prioritySequence = (r.preferences && r.preferences.length > 0)
+        ? r.preferences.map(p => `[#${p.rank}] ${(p.committee || "").toUpperCase()}: ${p.country}`).join(" | ")
         : [
-            ...(r.pref1Portfolios || (r.pref1Country ? [r.pref1Country] : [])).map((p, i) => `[#${i + 1}] ${(r.pref1Committee || "").toUpperCase()}: ${p}`),
-            ...(r.pref2Portfolios || (r.pref2Country ? [r.pref2Country] : [])).map((p, i) => `[#${i + 6}] ${(r.pref2Committee || "").toUpperCase()}: ${p}`),
-            ...(r.pref3Portfolios || (r.pref3Country ? [r.pref3Country] : [])).map((p, i) => `[#${i + 11}] ${(r.pref3Committee || "").toUpperCase()}: ${p}`),
-          ].join(" | "),
-      "Motivation Statement": r.motivation || "",
-      "Accommodation Requested": r.accommodationRequired === "yes" ? "YES" : "NO",
-      "Has Aadhaar/Passport File": r.aadharPhotoUrl ? "YES" : "NO",
-      "Has College ID File": r.idCardUrl ? "YES" : "NO",
-      "Attending Socials": r.attendingSocials ? "YES (Included)" : "NO",
-      "Fee Amount (₹)": 1299,
-      "Payment Mode": r.paymentMode || "UPI",
-      "UTR / Transaction ID": r.utrNumber || r.transactionId || "",
-      "Payment Date": r.paymentDate || "",
-      "Payment Screenshot URL": r.paymentScreenshotUrl || "",
-      "Payment Status": r.paymentStatus || (r.utrNumber ? "Pending Verification" : "Pending"),
-      "Status": r.status || "Pending Verification",
-      "Allotted Committee": (r.allottedCommittee || "").toUpperCase(),
-      "Allotted Portfolio": r.allottedCountry || "",
-      "Admin Notes": r.adminNotes || "",
-      "Submission Date": r.timestamp || ""
-    }));
+            ...p1Ports.map((p, i) => `[#${i + 1}] ${p1Comm}: ${p}`),
+            ...p2Ports.map((p, i) => `[#${p1Ports.length + i + 1}] ${p2Comm}: ${p}`),
+            ...p3Ports.map((p, i) => `[#${p1Ports.length + p2Ports.length + i + 1}] ${p3Comm}: ${p}`),
+          ].join(" | ");
+
+      return {
+        "Sl. No": idx + 1,
+        "Ticket ID": r.id || r.uid || "",
+        "Delegate Name": r.name || "",
+        "Email Address": r.email || "",
+        "Phone / WhatsApp": r.phone || "",
+        "Aadhaar / Passport": r.aadharNumber || "",
+        "Gender": r.gender || "",
+        "Date of Birth": r.dob || "",
+        "City & State": r.cityState || "",
+        "Full Address": r.fullAddress || "",
+        "College / University": r.institution || "",
+        "Course / Degree": r.course || "",
+        "Year of Study": r.yearOfStudy || "",
+        "Roll / Student No": r.rollNumber || "",
+        "Campus Ambassador Code": r.campusAmbassadorCode || "NONE",
+        "Emergency Contact Name": r.emergencyContactName || "",
+        "Emergency Contact Relation": r.emergencyContactRelation || "",
+        "Emergency Contact Phone": r.emergencyContactPhone || "",
+        "MUN Experience": r.munExperience || "",
+        "Past MUN Details": r.pastMunDetails || "",
+        "Pref 1 Committee": p1Comm,
+        "Pref 1 Portfolios (All)": p1Ports.join("; "),
+        "Pref 1 - Portfolio 1 (Top Choice)": p1Ports[0] || "",
+        "Pref 1 - Portfolio 2": p1Ports[1] || "",
+        "Pref 1 - Portfolio 3": p1Ports[2] || "",
+        "Pref 1 - Portfolio 4": p1Ports[3] || "",
+        "Pref 1 - Portfolio 5": p1Ports[4] || "",
+        "Pref 2 Committee": p2Comm,
+        "Pref 2 Portfolios (All)": p2Ports.join("; "),
+        "Pref 2 - Portfolio 1": p2Ports[0] || "",
+        "Pref 2 - Portfolio 2": p2Ports[1] || "",
+        "Pref 2 - Portfolio 3": p2Ports[2] || "",
+        "Pref 2 - Portfolio 4": p2Ports[3] || "",
+        "Pref 2 - Portfolio 5": p2Ports[4] || "",
+        "Pref 3 Committee": p3Comm,
+        "Pref 3 Portfolios (All)": p3Ports.join("; "),
+        "Pref 3 - Portfolio 1": p3Ports[0] || "",
+        "Pref 3 - Portfolio 2": p3Ports[1] || "",
+        "Pref 3 - Portfolio 3": p3Ports[2] || "",
+        "Pref 3 - Portfolio 4": p3Ports[3] || "",
+        "Pref 3 - Portfolio 5": p3Ports[4] || "",
+        "Total Portfolios Selected": (r.preferences?.length) || (p1Ports.length + p2Ports.length + p3Ports.length),
+        "Portfolios Priority Sequence": prioritySequence,
+        "Motivation Statement": r.motivation || "",
+        "Accommodation Requested": r.accommodationRequired === "yes" ? "YES" : "NO",
+        "Has Aadhaar/Passport File": r.aadharPhotoUrl ? "YES" : "NO",
+        "Aadhaar/Passport Proof": formatExcelFileField(r.aadharPhotoUrl, r.aadharPhotoName, "Attached ID Proof"),
+        "Has College ID File": r.idCardUrl ? "YES" : "NO",
+        "College ID Proof": formatExcelFileField(r.idCardUrl, r.idCardName, "Attached College ID"),
+        "Attending Socials": r.attendingSocials ? "YES (Included)" : "NO",
+        "Fee Amount (₹)": r.feeAmount ?? 1299,
+        "Payment Mode": r.paymentMode || "UPI",
+        "UTR / Transaction ID": r.utrNumber || r.transactionId || "",
+        "Payer Name": r.payerName || "",
+        "Payment Date": r.paymentDate || "",
+        "Has Payment Proof": r.paymentScreenshotUrl ? "YES" : "NO",
+        "Payment Screenshot": formatExcelFileField(r.paymentScreenshotUrl, r.paymentScreenshotName, "Attached Receipt"),
+        "Payment Status": r.paymentStatus || (r.utrNumber ? "Pending Verification" : "Pending"),
+        "Status": r.status || "Pending Verification",
+        "Allotted Committee": (r.allottedCommittee || "").toUpperCase(),
+        "Allotted Portfolio": r.allottedCountry || "",
+        "Admin Notes": r.adminNotes || "",
+        "Submission Date": r.timestamp || "",
+        "Created At": typeof r.createdAt === "string" ? r.createdAt : ""
+      };
+    });
 
     const worksheet = XLSX.utils.json_to_sheet(dataToExport);
+    worksheet["!cols"] = [
+      { wch: 8 },  // Sl. No
+      { wch: 16 }, // Ticket ID
+      { wch: 24 }, // Delegate Name
+      { wch: 28 }, // Email Address
+      { wch: 16 }, // Phone / WhatsApp
+      { wch: 18 }, // Aadhaar / Passport
+      { wch: 16 }, // Gender
+      { wch: 14 }, // Date of Birth
+      { wch: 20 }, // City & State
+      { wch: 35 }, // Full Address
+      { wch: 34 }, // College / University
+      { wch: 22 }, // Course / Degree
+      { wch: 20 }, // Year of Study
+      { wch: 16 }, // Roll / Student No
+      { wch: 20 }, // CA Code
+      { wch: 22 }, // Emergency Name
+      { wch: 16 }, // Emergency Relation
+      { wch: 16 }, // Emergency Phone
+      { wch: 14 }, // MUN Experience
+      { wch: 32 }, // Past MUN Details
+      { wch: 16 }, // Pref 1 Committee
+      { wch: 42 }, // Pref 1 Portfolios
+      { wch: 22 }, // P1-1
+      { wch: 22 }, // P1-2
+      { wch: 22 }, // P1-3
+      { wch: 22 }, // P1-4
+      { wch: 22 }, // P1-5
+      { wch: 16 }, // Pref 2 Committee
+      { wch: 42 }, // Pref 2 Portfolios
+      { wch: 22 }, // P2-1
+      { wch: 22 }, // P2-2
+      { wch: 22 }, // P2-3
+      { wch: 22 }, // P2-4
+      { wch: 22 }, // P2-5
+      { wch: 16 }, // Pref 3 Committee
+      { wch: 42 }, // Pref 3 Portfolios
+      { wch: 22 }, // P3-1
+      { wch: 22 }, // P3-2
+      { wch: 22 }, // P3-3
+      { wch: 22 }, // P3-4
+      { wch: 22 }, // P3-5
+      { wch: 16 }, // Total Portfolios
+      { wch: 60 }, // Priority Sequence
+      { wch: 45 }, // Motivation
+      { wch: 16 }, // Accommodation
+      { wch: 16 }, // Has Aadhaar
+      { wch: 32 }, // Aadhaar Proof
+      { wch: 16 }, // Has College ID
+      { wch: 32 }, // College ID Proof
+      { wch: 18 }, // Attending Socials
+      { wch: 14 }, // Fee Amount
+      { wch: 16 }, // Payment Mode
+      { wch: 22 }, // UTR
+      { wch: 22 }, // Payer Name
+      { wch: 14 }, // Payment Date
+      { wch: 16 }, // Has Payment Proof
+      { wch: 32 }, // Payment Screenshot
+      { wch: 20 }, // Payment Status
+      { wch: 22 }, // Status
+      { wch: 18 }, // Allotted Committee
+      { wch: 24 }, // Allotted Portfolio
+      { wch: 30 }, // Admin Notes
+      { wch: 22 }, // Submission Date
+      { wch: 24 }  // Created At
+    ];
+
     const workbook = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(workbook, worksheet, "First Round Registrations");
     const dateStr = new Date().toISOString().slice(0, 10);
@@ -3016,6 +3123,20 @@ export default function AdminDashboard() {
               <span>Queries ({contactQueries.length})</span>
             </button>
 
+            {/* Direct 1-Click First Round Excel Download */}
+            <button
+              onClick={() => exportFirstRoundToExcel()}
+              disabled={firstRoundRegistrations.length === 0}
+              className="flex items-center gap-1.5 px-3.5 py-2 border border-[#C9A86A] bg-[#C9A86A] hover:bg-[#dfbe7e] text-[#1A1F1A] text-xs font-sans font-semibold uppercase tracking-wider transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
+              title="Download First Round Registrations from database as Excel spreadsheet (.xlsx)"
+            >
+              <GraduationCap className="h-3.5 w-3.5" />
+              <span>First Round Excel</span>
+              <span className="px-1.5 py-0.5 bg-[#1A1F1A] text-[#C9A86A] text-[10px] font-bold">
+                {firstRoundRegistrations.length}
+              </span>
+            </button>
+
             {/* Direct 1-Click Priority Round Excel Download */}
             <button
               onClick={() => exportPriorityToExcel()}
@@ -3092,6 +3213,40 @@ export default function AdminDashboard() {
                     </span>
                   </div>
                   <div className="py-1">
+                    <button
+                      onClick={() => {
+                        exportFirstRoundToExcel();
+                        setShowExportMenu(false);
+                      }}
+                      disabled={firstRoundRegistrations.length === 0}
+                      className="w-full flex items-center justify-between px-3 py-2 text-xs text-[#EDE6D3] hover:bg-[#2E3B2F] hover:text-[#C9A86A] transition-colors text-left cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                    >
+                      <div className="flex items-center gap-2">
+                        <GraduationCap className="h-4 w-4 text-[#C9A86A]" />
+                        <span className="font-semibold">First Round Registrations</span>
+                      </div>
+                      <span className="text-[10px] font-mono text-[#1A1F1A] bg-[#C9A86A] font-bold px-1.5 py-0.5 rounded">
+                        {firstRoundRegistrations.length}
+                      </span>
+                    </button>
+
+                    <button
+                      onClick={() => {
+                        exportSchoolToExcel();
+                        setShowExportMenu(false);
+                      }}
+                      disabled={schoolRegistrations.length === 0}
+                      className="w-full flex items-center justify-between px-3 py-2 text-xs text-[#EDE6D3] hover:bg-[#2E3B2F] hover:text-[#C9A86A] transition-colors text-left cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                    >
+                      <div className="flex items-center gap-2">
+                        <School className="h-4 w-4 text-[#C9A86A]" />
+                        <span className="font-semibold">School Round Delegates</span>
+                      </div>
+                      <span className="text-[10px] font-mono text-[#1A1F1A] bg-[#C9A86A] font-bold px-1.5 py-0.5 rounded">
+                        {schoolRegistrations.length}
+                      </span>
+                    </button>
+
                     <button
                       onClick={() => {
                         exportPriorityToExcel();
@@ -3254,6 +3409,40 @@ export default function AdminDashboard() {
 
         {/* Dashboard Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 xl:grid-cols-8 gap-3.5 mb-10">
+          <div 
+            onClick={() => setActiveSubTab("first_round")}
+            className={`border p-4 text-left shadow-sm cursor-pointer transition-all relative group ${
+              activeSubTab === "first_round"
+                ? "border-[#C9A86A] bg-[#2E3B2F] ring-1 ring-[#C9A86A]"
+                : "border-[#C9A86A]/40 bg-[#2E3B2F] hover:border-[#C9A86A]"
+            }`}
+          >
+            <div className="flex justify-between items-center">
+              <span className="font-sans text-[9px] uppercase tracking-[0.18em] text-[#C9A86A] font-bold block flex items-center gap-1">
+                <GraduationCap className="h-3 w-3 text-[#C9A86A]" />
+                FIRST ROUND
+              </span>
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  exportFirstRoundToExcel();
+                }}
+                disabled={firstRoundRegistrations.length === 0}
+                className="opacity-80 group-hover:opacity-100 transition-opacity px-1.5 py-0.5 bg-[#1A1F1A] border border-[#C9A86A]/40 hover:border-[#C9A86A] text-[#C9A86A] text-[9px] font-sans font-bold flex items-center gap-1 cursor-pointer disabled:opacity-20"
+                title="Quick Download First Round Excel (.xlsx)"
+              >
+                <Download className="h-2.5 w-2.5" />
+                <span>XLSX</span>
+              </button>
+            </div>
+            <div className="flex justify-between items-end mt-1.5">
+              <span className="font-serif text-2xl font-normal text-[#EDE6D3]">{firstRoundRegistrations.length}</span>
+              <div className="p-1.5 bg-[#1A1F1A] border border-[#C9A86A]/30 text-[#C9A86A]">
+                <GraduationCap className="h-3.5 w-3.5" />
+              </div>
+            </div>
+          </div>
+
           <div 
             onClick={() => setActiveSubTab("school")}
             className={`border p-4 text-left shadow-sm cursor-pointer transition-all relative group ${
@@ -7936,6 +8125,41 @@ export default function AdminDashboard() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {/* First Round Registrations */}
+                <div className="bg-[#2E3B2F]/60 border border-[#C9A86A]/50 p-5 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <span className="font-mono text-[10px] text-[#C9A86A] font-bold uppercase tracking-wider">
+                        first_round_registrations
+                      </span>
+                      <span className="px-2 py-0.5 text-[10px] font-mono font-bold bg-[#1A1F1A] text-[#EDE6D3] border border-[#C9A86A]/30">
+                        {firstRoundRegistrations.length} records
+                      </span>
+                    </div>
+                    <h4 className="font-serif text-base text-[#EDE6D3]">First Round Registrations (College)</h4>
+                    <p className="font-sans text-xs text-[#8A9A7E] mt-1">
+                      Submitted via First Round Registration portal. Stores college delegate details, ID proofs, ranked committee/portfolio preferences, and UPI payment records.
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 mt-4 pt-3 border-t border-[#C9A86A]/20">
+                    <button
+                      onClick={() => setActiveSubTab("first_round")}
+                      className="text-xs font-sans text-[#C9A86A] hover:underline cursor-pointer"
+                    >
+                      View in Ledger &rarr;
+                    </button>
+                    <button
+                      onClick={() => exportFirstRoundToExcel()}
+                      disabled={firstRoundRegistrations.length === 0}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#C9A86A] hover:bg-[#dfbe7e] text-[#1A1F1A] text-[10px] font-sans font-bold uppercase tracking-wider transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                      title="Download all First Round registration records stored in the database as Excel (.xlsx)"
+                    >
+                      <FileSpreadsheet className="h-3.5 w-3.5" />
+                      <span>Download Excel</span>
+                    </button>
+                  </div>
+                </div>
+
                 {/* Delegate Registrations */}
                 <div className="bg-[#2E3B2F]/60 border border-[#C9A86A]/30 p-5 flex flex-col justify-between">
                   <div>
@@ -10970,6 +11194,14 @@ export default function AdminDashboard() {
                       ))}
 
                       <button
+                        onClick={() => exportFirstRoundToExcel([selectedFirstRoundReg], selectedFirstRoundReg.id || selectedFirstRoundReg.name)}
+                        className="px-3.5 py-1.5 border border-[#C9A86A]/40 bg-[#2E3B2F] hover:bg-[#1A1F1A] text-[#C9A86A] text-xs font-sans uppercase tracking-wider font-bold ml-auto transition-colors cursor-pointer flex items-center gap-1.5"
+                      >
+                        <FileSpreadsheet className="h-3.5 w-3.5" />
+                        <span>Export XLSX</span>
+                      </button>
+
+                      <button
                         onClick={() => {
                           setAllotFirstRoundModalReg(selectedFirstRoundReg);
                           setAllotFirstRoundForm({
@@ -10978,7 +11210,7 @@ export default function AdminDashboard() {
                             adminNotes: selectedFirstRoundReg.adminNotes || ""
                           });
                         }}
-                        className="px-4 py-1.5 bg-[#C9A86A] hover:bg-[#dfbe7e] text-[#1A1F1A] text-xs font-sans uppercase tracking-wider font-bold ml-auto transition-colors cursor-pointer shadow-md flex items-center gap-1.5"
+                        className="px-4 py-1.5 bg-[#C9A86A] hover:bg-[#dfbe7e] text-[#1A1F1A] text-xs font-sans uppercase tracking-wider font-bold transition-colors cursor-pointer shadow-md flex items-center gap-1.5"
                       >
                         <Award className="h-3.5 w-3.5" />
                         <span>Allot Portfolio</span>
