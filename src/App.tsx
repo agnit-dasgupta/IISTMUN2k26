@@ -231,11 +231,7 @@ export default function App() {
                     Contact Us
                   </button>
                 </li>
-                <li>
-                  <button onClick={() => { handleTabChange("secretariat"); handleScrollToTop(); }} className="text-[#8A9A7E] hover:text-[#EDE6D3] transition-colors cursor-pointer">
-                    Secretariat Board
-                  </button>
-                </li>
+
               </ul>
             </div>
 
