@@ -210,7 +210,7 @@ export default function RegisterPortal({
   };
 
   return (
-    <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-10 sm:py-16 text-left">
+    <div className="mx-auto max-w-5xl px-3 sm:px-6 lg:px-8 py-6 sm:py-14 text-left">
 
       {/* Back to Home CTA */}
       <button
@@ -218,26 +218,26 @@ export default function RegisterPortal({
           setActiveTab("home");
           window.scrollTo({ top: 0, behavior: "smooth" });
         }}
-        className="group inline-flex items-center gap-2 text-xs font-sans uppercase tracking-[0.16em] text-[#8A9A7E] hover:text-[#C9A86A] transition-colors mb-6 cursor-pointer"
+        className="group inline-flex items-center gap-2 text-xs font-sans uppercase tracking-[0.16em] text-[#8A9A7E] hover:text-[#C9A86A] transition-colors mb-5 sm:mb-6 cursor-pointer"
       >
         <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform" />
         Return to Portal Convocation
       </button>
 
       {/* Hero Masthead */}
-      <div className="relative border border-[#C9A86A]/30 bg-[#233124]/90 backdrop-blur-md p-6 sm:p-8 lg:p-10 mb-8 overflow-hidden shadow-2xl">
+      <div className="relative border border-[#C9A86A]/30 bg-[#233124]/90 backdrop-blur-md p-4 sm:p-8 lg:p-10 mb-6 sm:mb-8 overflow-hidden shadow-2xl">
         <div className="relative z-10 max-w-3xl space-y-4">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#C9A86A] bg-[#2E3B2F] border border-[#C9A86A]/40 px-2.5 py-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.16em] sm:tracking-[0.25em] text-[#C9A86A] bg-[#2E3B2F] border border-[#C9A86A]/40 px-2.5 py-1">
               CONVOCATION DISPATCH • 14TH EDITION
             </span>
-            <span className="font-sans text-[10px] uppercase tracking-[0.2em] text-[#C9A86A] border border-[#C9A86A]/40 bg-[#C9A86A]/10 px-2.5 py-1 font-semibold">
+            <span className="font-sans text-[9px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.2em] text-[#C9A86A] border border-[#C9A86A]/40 bg-[#C9A86A]/10 px-2.5 py-1 font-semibold leading-relaxed">
               FIRST ROUND (COLLEGE) OPEN • SCHOOL ROUND OPEN • UNGA ONLINE OPEN • CA OPEN
             </span>
           </div>
 
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#EDE6D3] font-normal tracking-tight leading-tight">
-            Accreditation &amp; Representation <br />
+          <h1 className="font-serif text-2xl sm:text-4xl lg:text-5xl text-[#EDE6D3] font-normal tracking-tight leading-tight">
+            Accreditation &amp; Representation <br className="hidden sm:inline" />{" "}
             <span className="text-[#C9A86A] italic">Registration Dossier</span>
           </h1>
 
@@ -246,30 +246,30 @@ export default function RegisterPortal({
             <span className="text-[#C9A86A] font-semibold"> First Round applications for college &amp; university delegates</span> (₹1,299 with live Country Matrix), school delegate registrations (Classes 8&ndash;12, ₹999), and <span className="text-[#C9A86A] font-medium">UNGA (Online Committee)</span> are now active with rolling allocations. You can also join the prestigious <span className="text-[#8BA06F] font-medium">Campus Ambassador Network</span> to represent IISTMUN at your college.
           </p>
 
-          <div className="pt-2 flex flex-wrap items-center gap-4 text-xs font-mono text-[#8A9A7E]">
+          <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-2.5 sm:gap-4 text-xs font-mono text-[#8A9A7E]">
             <div className="flex items-center gap-1.5">
-              <Mail className="h-3.5 w-3.5 text-[#C9A86A]" />
-              <span>support@iistmun.org</span>
+              <Mail className="h-3.5 w-3.5 text-[#C9A86A] shrink-0" />
+              <span className="break-all">support@iistmun.org</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <Phone className="h-3.5 w-3.5 text-[#C9A86A]" />
-              <span>Sonit Nooney ( USG Delegate Affairs): +91 90827 95092</span>
+              <Phone className="h-3.5 w-3.5 text-[#C9A86A] shrink-0" />
+              <span>Sonit Nooney (USG DA): +91 90827 95092</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <Phone className="h-3.5 w-3.5 text-[#C9A86A]" />
-              <span>Himanshi Poddar ( USG Delegate Affairs): +91 89831 25415</span>
+              <Phone className="h-3.5 w-3.5 text-[#C9A86A] shrink-0" />
+              <span>Himanshi Poddar (USG DA): +91 89831 25415</span>
             </div>
           </div>
         </div>
 
         {/* Subtle decorative crest badge */}
         <div className="absolute -right-8 -bottom-8 opacity-10 pointer-events-none">
-          <img src="/logo-emblem-transparent.png" alt="Emblem" className="w-64 h-64 object-contain" />
+          <img src="/logo-emblem-transparent.png" alt="Emblem" className="w-40 h-40 sm:w-64 sm:h-64 object-contain" />
         </div>
       </div>
 
       {/* Quadrant Selector Tabs */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6 sm:mb-8">
         {/* Section 1: First Round Registrations (College & Higher) */}
         <button
           type="button"
@@ -277,16 +277,16 @@ export default function RegisterPortal({
             setSelectedForm("first-round");
             setSubmittedCA(null);
           }}
-          className={`p-5 text-left border transition-all duration-200 cursor-pointer relative ${selectedForm === "first-round"
+          className={`p-4 sm:p-5 text-left border transition-all duration-200 cursor-pointer relative ${selectedForm === "first-round"
             ? "border-[#C9A86A] bg-[#2E3B2F] shadow-lg"
             : "border-[#C9A86A]/20 bg-[#1A1F1A]/70 hover:border-[#C9A86A]/50 hover:bg-[#2E3B2F]/40"
             }`}
         >
-          <div className="flex items-center justify-between mb-2">
-            <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#C9A86A]">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span className="font-mono text-[9px] uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#C9A86A]">
               SECTION 1 &bull; FIRST ROUND
             </span>
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5 shrink-0">
               <span className="font-mono text-[9px] uppercase tracking-wider text-[#1A1F1A] bg-[#C9A86A] font-bold px-2 py-0.5">
                 NOW OPEN
               </span>
@@ -312,16 +312,16 @@ export default function RegisterPortal({
             setSelectedForm("school");
             setSubmittedCA(null);
           }}
-          className={`p-5 text-left border transition-all duration-200 cursor-pointer relative ${selectedForm === "school" || selectedForm === "priority"
+          className={`p-4 sm:p-5 text-left border transition-all duration-200 cursor-pointer relative ${selectedForm === "school" || selectedForm === "priority"
             ? "border-[#C9A86A] bg-[#2E3B2F] shadow-lg"
             : "border-[#C9A86A]/20 bg-[#1A1F1A]/70 hover:border-[#C9A86A]/50 hover:bg-[#2E3B2F]/40"
             }`}
         >
-          <div className="flex items-center justify-between mb-2">
-            <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#C9A86A]">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span className="font-mono text-[9px] uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#C9A86A]">
               SECTION 2 &bull; SCHOOL ROUND
             </span>
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5 shrink-0">
               <span className="font-mono text-[9px] uppercase tracking-wider text-[#1A1F1A] bg-[#C9A86A] font-bold px-2 py-0.5">
                 NOW OPEN
               </span>
@@ -347,16 +347,16 @@ export default function RegisterPortal({
             setSelectedForm("unga");
             setSubmittedCA(null);
           }}
-          className={`p-5 text-left border transition-all duration-200 cursor-pointer relative ${selectedForm === "unga"
+          className={`p-4 sm:p-5 text-left border transition-all duration-200 cursor-pointer relative ${selectedForm === "unga"
             ? "border-[#C9A86A] bg-[#2E3B2F] shadow-lg"
             : "border-[#C9A86A]/20 bg-[#1A1F1A]/70 hover:border-[#C9A86A]/50 hover:bg-[#2E3B2F]/40"
             }`}
         >
-          <div className="flex items-center justify-between mb-2">
-            <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#C9A86A]">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span className="font-mono text-[9px] uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#C9A86A]">
               SECTION 3 &bull; ONLINE
             </span>
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5 shrink-0">
               <span className="font-mono text-[9px] uppercase tracking-wider text-[#1A1F1A] bg-[#C9A86A] px-2 py-0.5 font-bold">
                 NOW OPEN
               </span>
@@ -381,16 +381,16 @@ export default function RegisterPortal({
             setSelectedForm("campus-ambassador");
             setSubmittedCA(null);
           }}
-          className={`p-5 text-left border transition-all duration-200 cursor-pointer relative ${selectedForm === "campus-ambassador"
+          className={`p-4 sm:p-5 text-left border transition-all duration-200 cursor-pointer relative ${selectedForm === "campus-ambassador"
             ? "border-[#8BA06F] bg-[#2E3B2F] shadow-lg"
             : "border-[#C9A86A]/20 bg-[#1A1F1A]/70 hover:border-[#8BA06F]/50 hover:bg-[#2E3B2F]/40"
             }`}
         >
-          <div className="flex items-center justify-between mb-2">
-            <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#8BA06F]">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span className="font-mono text-[9px] uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#8BA06F]">
               SECTION 4 &bull; OUTREACH
             </span>
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5 shrink-0">
               <span className="font-mono text-[9px] uppercase tracking-wider text-emerald-300 bg-emerald-950/70 border border-emerald-500/40 px-2 py-0.5">
                 NOW OPEN
               </span>
@@ -505,10 +505,10 @@ export default function RegisterPortal({
               </p>
             </div>
 
-            <div className="flex items-center gap-3 pt-2">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
               <button
                 onClick={() => setSubmittedCA(null)}
-                className="px-4 py-2 border border-[#8BA06F]/40 text-[#EDE6D3] text-xs uppercase tracking-wider hover:bg-[#2E3B2F] transition-colors cursor-pointer"
+                className="w-full sm:w-auto px-4 py-2.5 sm:py-2 border border-[#8BA06F]/40 text-[#EDE6D3] text-xs uppercase tracking-wider hover:bg-[#2E3B2F] transition-colors cursor-pointer text-center"
               >
                 Register Another Campus
               </button>
@@ -517,7 +517,7 @@ export default function RegisterPortal({
                   setActiveTab("home");
                   window.scrollTo({ top: 0, behavior: "smooth" });
                 }}
-                className="px-4 py-2 border border-[#8BA06F] bg-[#8BA06F] text-[#1A1F1A] text-xs uppercase tracking-wider font-semibold hover:bg-[#EDE6D3] transition-colors cursor-pointer"
+                className="w-full sm:w-auto px-4 py-2.5 sm:py-2 border border-[#8BA06F] bg-[#8BA06F] text-[#1A1F1A] text-xs uppercase tracking-wider font-semibold hover:bg-[#EDE6D3] transition-colors cursor-pointer text-center"
               >
                 Return to Homepage
               </button>
@@ -540,7 +540,7 @@ export default function RegisterPortal({
             </div>
 
             {/* PERKS Section */}
-            <div className="border border-[#8BA06F]/50 bg-gradient-to-b from-[#233124]/90 via-[#1A1F1A]/95 to-[#1A1F1A]/95 p-6 sm:p-8 space-y-6 shadow-2xl relative overflow-hidden backdrop-blur-md">
+            <div className="border border-[#8BA06F]/50 bg-gradient-to-b from-[#233124]/90 via-[#1A1F1A]/95 to-[#1A1F1A]/95 p-4 sm:p-8 space-y-6 shadow-2xl relative overflow-hidden backdrop-blur-md">
               {/* Subtle background ambiance */}
               <div className="absolute top-0 right-0 w-96 h-48 bg-[#8BA06F]/10 blur-3xl pointer-events-none" />
 
@@ -609,7 +609,7 @@ export default function RegisterPortal({
             <form onSubmit={handleSubmitCA} className="space-y-8">
 
               {/* Section 1: Ambassador Credentials */}
-              <div className="border border-[#8BA06F]/40 bg-[#1A1F1A]/90 p-6 sm:p-8 space-y-6">
+              <div className="border border-[#8BA06F]/40 bg-[#1A1F1A]/90 p-4 sm:p-8 space-y-6">
                 <div className="flex items-center gap-2.5 pb-4 border-b border-[#8BA06F]/20">
                   <User className="h-4 w-4 text-[#8BA06F]" />
                   <h3 className="font-serif text-lg text-[#EDE6D3] font-medium">
@@ -722,7 +722,7 @@ export default function RegisterPortal({
               </div>
 
               {/* Section 2: Verification Credentials & ID */}
-              <div className="border border-[#8BA06F]/40 bg-[#1A1F1A]/90 p-6 sm:p-8 space-y-6">
+              <div className="border border-[#8BA06F]/40 bg-[#1A1F1A]/90 p-4 sm:p-8 space-y-6">
                 <div className="flex items-center gap-2.5 pb-4 border-b border-[#8BA06F]/20">
                   <ShieldCheck className="h-4 w-4 text-[#8BA06F]" />
                   <h3 className="font-serif text-lg text-[#EDE6D3] font-medium">
@@ -762,7 +762,7 @@ export default function RegisterPortal({
               </div>
 
               {/* Section 3: Outreach Strategy & Mobilization */}
-              <div className="border border-[#8BA06F]/40 bg-[#1A1F1A]/90 p-6 sm:p-8 space-y-6">
+              <div className="border border-[#8BA06F]/40 bg-[#1A1F1A]/90 p-4 sm:p-8 space-y-6">
                 <div className="flex items-center gap-2.5 pb-4 border-b border-[#8BA06F]/20">
                   <Users className="h-4 w-4 text-[#8BA06F]" />
                   <h3 className="font-serif text-lg text-[#EDE6D3] font-medium">

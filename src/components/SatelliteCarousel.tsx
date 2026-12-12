@@ -190,7 +190,7 @@ export default function SatelliteCarousel({ portfolioOverrides, getPortfolioStat
   });
 
   return (
-    <div className="relative w-full border border-[#C9A86A]/30 bg-[#2E3B2F] shadow-xl overflow-hidden h-[630px] flex flex-col select-none font-sans">
+    <div className="relative w-full border border-[#C9A86A]/30 bg-[#2E3B2F] shadow-xl overflow-hidden h-[600px] sm:h-[630px] flex flex-col select-none font-sans">
       
       {/* Background Live Particle Stream */}
       <div className="absolute inset-0 pointer-events-none">
@@ -309,7 +309,7 @@ export default function SatelliteCarousel({ portfolioOverrides, getPortfolioStat
         </div>
 
         {/* Navigation HUD */}
-        <div className="absolute inset-x-8 bottom-2 z-20 flex justify-between items-center pointer-events-none">
+        <div className="absolute inset-x-3 sm:inset-x-8 bottom-2 z-20 flex justify-between items-center pointer-events-none">
           <button 
             onClick={() => setActiveCommIdx(prev => prev === 0 ? COMMITTEES.length - 1 : prev - 1)}
             className="p-1.5 rounded-full bg-black/70 border border-white/[0.1] pointer-events-auto hover:text-white text-slate-400 hover:bg-white/[0.1] transition-all active:scale-90"
@@ -329,8 +329,8 @@ export default function SatelliteCarousel({ portfolioOverrides, getPortfolioStat
       </div>
 
       {/* BOTTOM SECTION: AVAILABLE PORTFOLIO GRID */}
-      <div className="flex-1 bg-black/40 border-t border-white/[0.08] p-5 overflow-y-auto z-10 text-left">
-        <div className="flex items-center justify-between mb-4">
+      <div className="flex-1 bg-black/40 border-t border-white/[0.08] p-4 sm:p-5 overflow-y-auto z-10 text-left">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div className="flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
             <span className="font-mono text-[9px] uppercase tracking-widest text-emerald-400 font-bold">
@@ -341,7 +341,7 @@ export default function SatelliteCarousel({ portfolioOverrides, getPortfolioStat
         </div>
 
         {filteredCountries.length > 0 ? (
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-3">
             {filteredCountries.map((item) => (
               <button
                 key={item.country}
@@ -380,10 +380,10 @@ export default function SatelliteCarousel({ portfolioOverrides, getPortfolioStat
       {/* SCREEN EXPANDING OVERLAY WINDOW */}
       {selectedCountry && (
         <div className="fixed inset-0 z-[100] overflow-y-auto bg-[#141814]/90 backdrop-blur-md animate-fade-in" id="portfolio-overlay-modal">
-          <div className="flex min-h-full items-start sm:items-center justify-center p-4 text-center">
-            <div className="relative w-full max-w-2xl border-2 border-[#C9A86A] bg-[#2E3B2F] p-6 sm:p-8 shadow-2xl my-8 text-left">
+          <div className="flex min-h-full items-start sm:items-center justify-center p-3 sm:p-4 text-center">
+            <div className="relative w-full max-w-2xl border-2 border-[#C9A86A] bg-[#2E3B2F] p-4 sm:p-8 shadow-2xl my-4 sm:my-8 text-left">
               
-              <div className="flex items-center justify-between border-b border-[#C9A86A]/30 pb-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#C9A86A]/30 pb-3">
                 <div className="flex items-center gap-2">
                   <ChevronLeft 
                     className="h-4 w-4 text-[#8A9A7E] hover:text-[#EDE6D3] cursor-pointer transition-colors" 
@@ -405,7 +405,7 @@ export default function SatelliteCarousel({ portfolioOverrides, getPortfolioStat
                 <span className="font-sans text-[9px] uppercase tracking-[0.2em] text-[#8A9A7E] font-semibold block mb-1">
                   Selected State / Delegation
                 </span>
-                <h1 className="font-serif text-2xl sm:text-3xl text-[#EDE6D3] font-normal tracking-wide flex items-center gap-3">
+                <h1 className="font-serif text-xl sm:text-3xl text-[#EDE6D3] font-normal tracking-wide flex flex-wrap items-center gap-2 sm:gap-3">
                   {selectedCountry.country}
                   <span className="font-mono text-xs text-[#C9A86A] px-2 py-0.5 border border-[#C9A86A]/40 bg-[#1A1F1A]">
                     {activeComm.label}

@@ -939,7 +939,7 @@ export default function FirstRoundRegistration({
     const p3 = COMMITTEES.find(c => c.id === submittedPass.pref3Committee);
 
     return (
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 py-10 text-left">
+      <div className={embedded ? "py-4 text-left" : "mx-auto max-w-4xl px-4 sm:px-6 py-8 sm:py-10 text-left"}>
         {/* Navigation Bar */}
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
           <button
@@ -1064,7 +1064,7 @@ export default function FirstRoundRegistration({
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
             {/* Candidate & Academic Clearance */}
             <div className="md:col-span-2 space-y-4">
-              <div className="grid grid-cols-2 gap-3 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div>
                   <span className="text-[10px] font-mono uppercase text-[#8A9A7E] block">Candidate Legal Name</span>
                   <strong className="text-sm font-serif text-[#EDE6D3] block">{submittedPass.name}</strong>
@@ -1107,7 +1107,7 @@ export default function FirstRoundRegistration({
                 const totalLogged = p1.length + p2.length + p3.length;
                 return (
                   <div className="border border-[#C9A86A]/40 bg-[#1A1F1A] p-4 space-y-3">
-                    <div className="flex items-center justify-between border-b border-[#C9A86A]/20 pb-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#C9A86A]/20 pb-2">
                       <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#C9A86A] block font-bold">
                         REGISTERED COUNCIL PREFERENCES ({totalLogged || targetPortfoliosCount} PORTFOLIOS ACROSS 3 COMMITTEES)
                       </span>
@@ -1214,12 +1214,12 @@ export default function FirstRoundRegistration({
 
   // ================= VIEW: MULTI-STAGE REGISTRATION FORM =================
   return (
-    <div className="mx-auto max-w-4xl px-4 sm:px-6 py-10 text-left">
+    <div className={embedded ? "py-2 sm:py-4 text-left" : "mx-auto max-w-4xl px-4 sm:px-6 py-8 sm:py-10 text-left"}>
       {/* Existing Pass Quick Banner */}
       {submittedPass && !viewingPass && (
-        <div className="mb-6 p-4 border border-[#C9A86A] bg-[#233124] flex items-center justify-between gap-4">
+        <div className="mb-6 p-4 border border-[#C9A86A] bg-[#233124] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
           <div className="flex items-center gap-3">
-            <CheckCircle2 className="h-5 w-5 text-[#C9A86A]" />
+            <CheckCircle2 className="h-5 w-5 text-[#C9A86A] shrink-0" />
             <span className="text-xs font-sans text-[#EDE6D3]">
               Existing First Round application found for <strong className="text-[#C9A86A]">{submittedPass.name}</strong> ({submittedPass.id}).
             </span>
@@ -1229,7 +1229,7 @@ export default function FirstRoundRegistration({
               setViewingPass(true);
               window.scrollTo({ top: 100, behavior: "smooth" });
             }}
-            className="px-3.5 py-1.5 bg-[#C9A86A] text-[#1A1F1A] text-xs font-sans font-bold uppercase tracking-wider hover:bg-[#bfa060] transition-colors cursor-pointer"
+            className="w-full sm:w-auto px-3.5 py-2 sm:py-1.5 bg-[#C9A86A] text-[#1A1F1A] text-xs font-sans font-bold uppercase tracking-wider hover:bg-[#bfa060] transition-colors cursor-pointer text-center shrink-0"
           >
             View Boarding Pass
           </button>
@@ -1237,7 +1237,7 @@ export default function FirstRoundRegistration({
       )}
 
       {/* Header Masthead */}
-      <div className="relative border border-[#C9A86A]/40 bg-[#233124]/90 backdrop-blur-md p-6 sm:p-8 mb-8 overflow-hidden shadow-2xl">
+      <div className="relative border border-[#C9A86A]/40 bg-[#233124]/90 backdrop-blur-md p-4 sm:p-8 mb-6 sm:mb-8 overflow-hidden shadow-2xl">
         <div className="relative z-10 max-w-3xl space-y-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#C9A86A] bg-[#2E3B2F] border border-[#C9A86A]/40 px-2.5 py-1">
@@ -1324,7 +1324,7 @@ export default function FirstRoundRegistration({
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* ================= STEP 1: PERSONAL & EMERGENCY DETAILS ================= */}
         {step === 1 && (
-          <div className="bg-[#2E3B2F] border border-[#C9A86A]/40 p-6 sm:p-8 space-y-6 shadow-xl">
+          <div className="bg-[#2E3B2F] border border-[#C9A86A]/40 p-4 sm:p-8 space-y-6 shadow-xl">
             <div className="border-b border-[#C9A86A]/20 pb-4">
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C9A86A] block">
                 STAGE I &bull; DELEGATE IDENTITY
@@ -1497,7 +1497,7 @@ export default function FirstRoundRegistration({
               <button
                 type="button"
                 onClick={handleNext}
-                className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#C9A86A] text-[#1A1F1A] font-sans font-bold text-xs uppercase tracking-wider hover:bg-[#bfa060] transition-colors cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 sm:py-2.5 bg-[#C9A86A] text-[#1A1F1A] font-sans font-bold text-xs uppercase tracking-wider hover:bg-[#bfa060] transition-colors cursor-pointer"
               >
                 <span>Proceed to Collegiate Clearance</span>
                 <ChevronRight className="h-4 w-4" />
@@ -1508,7 +1508,7 @@ export default function FirstRoundRegistration({
 
         {/* ================= STEP 2: COLLEGIATE CLEARANCE & ACADEMICS ================= */}
         {step === 2 && (
-          <div className="bg-[#2E3B2F] border border-[#C9A86A]/40 p-6 sm:p-8 space-y-6 shadow-xl">
+          <div className="bg-[#2E3B2F] border border-[#C9A86A]/40 p-4 sm:p-8 space-y-6 shadow-xl">
             <div className="border-b border-[#C9A86A]/20 pb-4">
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C9A86A] block">
                 STAGE II &bull; COLLEGIATE &amp; IDENTITY CLEARANCE
@@ -1683,11 +1683,11 @@ export default function FirstRoundRegistration({
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-4 border-t border-[#C9A86A]/20">
+            <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-[#C9A86A]/20">
               <button
                 type="button"
                 onClick={handlePrev}
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#1A1F1A] border border-[#C9A86A]/40 text-[#EDE6D3] font-sans text-xs uppercase tracking-wider hover:border-[#C9A86A] transition-colors cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#1A1F1A] border border-[#C9A86A]/40 text-[#EDE6D3] font-sans text-xs uppercase tracking-wider hover:border-[#C9A86A] transition-colors cursor-pointer"
               >
                 <ChevronLeft className="h-4 w-4" />
                 <span>Back</span>
@@ -1696,7 +1696,7 @@ export default function FirstRoundRegistration({
               <button
                 type="button"
                 onClick={handleNext}
-                className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#C9A86A] text-[#1A1F1A] font-sans font-bold text-xs uppercase tracking-wider hover:bg-[#bfa060] transition-colors cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#C9A86A] text-[#1A1F1A] font-sans font-bold text-xs uppercase tracking-wider hover:bg-[#bfa060] transition-colors cursor-pointer"
               >
                 <span>Proceed to Council Preferences</span>
                 <ChevronRight className="h-4 w-4" />
@@ -1707,7 +1707,7 @@ export default function FirstRoundRegistration({
 
         {/* ================= STEP 3: COUNCIL VIEW PREFERENCES (AVAILABLE SEATS FIRST) ================= */}
         {step === 3 && (
-          <div className="bg-[#2E3B2F] border border-[#C9A86A]/40 p-6 sm:p-8 space-y-6 shadow-xl">
+          <div className="bg-[#2E3B2F] border border-[#C9A86A]/40 p-4 sm:p-8 space-y-6 shadow-xl">
             <div className="border-b border-[#C9A86A]/20 pb-4">
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C9A86A] block">
                 STAGE III &bull; COUNCIL &amp; PORTFOLIO ALLOCATION
@@ -1756,7 +1756,7 @@ export default function FirstRoundRegistration({
             </div>
 
             {/* ================= PREFERENCE TRAY: LIVE DIPLOMATIC DOCK ================= */}
-            <div className="border-2 border-[#C9A86A] bg-[#1A1F1A] p-5 shadow-2xl space-y-4">
+            <div className="border-2 border-[#C9A86A] bg-[#1A1F1A] p-3.5 sm:p-5 shadow-2xl space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#C9A86A]/20 pb-3">
                 <div className="flex items-center gap-2">
                   <Sparkles className="h-4 w-4 text-[#C9A86A]" />
@@ -1780,7 +1780,7 @@ export default function FirstRoundRegistration({
 
               {/* Progress Summary Bar */}
               <div className="space-y-1.5">
-                <div className="flex items-center justify-between text-[11px] font-mono">
+                <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] sm:text-[11px] font-mono">
                   <span className="text-[#EDE6D3]">
                     Overall Progress: <strong className={totalPortfoliosCount === targetPortfoliosCount ? "text-emerald-400" : "text-[#C9A86A]"}>{totalPortfoliosCount} / {targetPortfoliosCount} Portfolios</strong>
                   </span>
@@ -2056,8 +2056,8 @@ export default function FirstRoundRegistration({
                 </div>
 
                 {/* Filter Controls */}
-                <div className="flex items-center gap-2">
-                  <div className="relative min-w-[180px]">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
+                  <div className="relative w-full sm:min-w-[180px]">
                     <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#8A9A7E]" />
                     <input
                       type="text"
@@ -2126,13 +2126,13 @@ export default function FirstRoundRegistration({
                                 : "border-[#8A9A7E]/10 bg-[#141814]/40 opacity-40 cursor-not-allowed"
                           }`}
                       >
-                        <div className="flex items-center justify-between mb-1.5">
+                        <div className="flex flex-wrap items-center justify-between gap-1 mb-1.5">
                           <span className="font-mono text-[9px] uppercase tracking-wider text-[#8A9A7E]">
                             {activeCouncilTab.toUpperCase()}
                           </span>
 
                           {isSelected ? (
-                            <span className="font-mono text-[9px] bg-[#C9A86A] text-[#1A1F1A] font-bold px-1.5 py-0.2 shadow-sm">
+                            <span className="font-mono text-[8px] sm:text-[9px] bg-[#C9A86A] text-[#1A1F1A] font-bold px-1.5 py-0.2 shadow-sm">
                               CHOICE #{item.portRankInComm} &bull; R#{item.selectedInfo?.overallRank}
                             </span>
                           ) : (
@@ -2208,11 +2208,11 @@ export default function FirstRoundRegistration({
             </div>
 
             {/* Navigation Actions */}
-            <div className="flex items-center justify-between pt-4 border-t border-[#C9A86A]/20">
+            <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-[#C9A86A]/20">
               <button
                 type="button"
                 onClick={handlePrev}
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#1A1F1A] border border-[#C9A86A]/40 text-[#EDE6D3] font-sans text-xs uppercase tracking-wider hover:border-[#C9A86A] transition-colors cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#1A1F1A] border border-[#C9A86A]/40 text-[#EDE6D3] font-sans text-xs uppercase tracking-wider hover:border-[#C9A86A] transition-colors cursor-pointer"
               >
                 <ChevronLeft className="h-4 w-4" />
                 <span>Back</span>
@@ -2225,10 +2225,10 @@ export default function FirstRoundRegistration({
                   selectedCommittees.length < 3 ||
                   selectedCommittees.some(c => (committeePortfolios[c]?.length || 0) < getCommitteePortfolioMin(c))
                 }
-                className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#C9A86A] text-[#1A1F1A] font-sans font-bold text-xs uppercase tracking-wider hover:bg-[#bfa060] transition-colors cursor-pointer shadow-lg disabled:opacity-50"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 bg-[#C9A86A] text-[#1A1F1A] font-sans font-bold text-xs uppercase tracking-wider hover:bg-[#bfa060] transition-colors cursor-pointer shadow-lg disabled:opacity-50 text-center"
               >
-                <span>Proceed to Payment with QR ({totalPortfoliosCount} Portfolios Chosen)</span>
-                <ChevronRight className="h-4 w-4" />
+                <span>Proceed to Payment ({totalPortfoliosCount} Portfolios)</span>
+                <ChevronRight className="h-4 w-4 shrink-0" />
               </button>
             </div>
           </div>
@@ -2236,7 +2236,7 @@ export default function FirstRoundRegistration({
 
         {/* ================= STEP 4: PAYMENT WITH OFFICIAL UPI QR CODE ================= */}
         {step === 4 && (
-          <div className="bg-[#2E3B2F] border border-[#C9A86A]/40 p-6 sm:p-8 space-y-6 shadow-xl">
+          <div className="bg-[#2E3B2F] border border-[#C9A86A]/40 p-4 sm:p-8 space-y-6 shadow-xl">
             <div className="border-b border-[#C9A86A]/20 pb-4">
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C9A86A] block">
                 STAGE IV &bull; OFFICIAL UPI QR PAYMENT &amp; DISPATCH
@@ -2292,7 +2292,7 @@ export default function FirstRoundRegistration({
             </div>
 
             {/* Official UPI QR Payment Card */}
-            <div className="border-2 border-[#C9A86A] bg-[#141814] p-6 text-center relative overflow-hidden shadow-2xl">
+            <div className="border-2 border-[#C9A86A] bg-[#141814] p-4 sm:p-6 text-center relative overflow-hidden shadow-2xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#C9A86A]/20 border border-[#C9A86A] text-[#C9A86A] text-[10px] font-mono uppercase tracking-widest font-bold mb-4">
                 <QrCode className="h-3.5 w-3.5 text-[#C9A86A]" />
                 <span>OFFICIAL UPI QR PAYMENT</span>
@@ -2332,8 +2332,8 @@ export default function FirstRoundRegistration({
                     <span className="font-sans text-[10px] uppercase tracking-wider text-[#8A9A7E] block">
                       Direct UPI ID
                     </span>
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-base font-bold text-[#C9A86A] bg-[#1A1F1A] px-3.5 py-1.5 border border-[#C9A86A]/40 inline-block select-all">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-mono text-sm sm:text-base font-bold text-[#C9A86A] bg-[#1A1F1A] px-3.5 py-1.5 border border-[#C9A86A]/40 inline-block select-all break-all">
                         87786201@ubin
                       </span>
                       <button
@@ -2537,7 +2537,7 @@ export default function FirstRoundRegistration({
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 self-start sm:self-center shrink-0">
+                <div className="flex flex-wrap items-center gap-2 self-stretch sm:self-center shrink-0">
                   <a
                     href="/First_Round_Registration.pdf"
                     target="_blank"
@@ -2599,11 +2599,11 @@ export default function FirstRoundRegistration({
             </div>
 
             {/* Submission Actions */}
-            <div className="flex items-center justify-between pt-4 border-t border-[#C9A86A]/20">
+            <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-[#C9A86A]/20">
               <button
                 type="button"
                 onClick={handlePrev}
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#1A1F1A] border border-[#C9A86A]/40 text-[#EDE6D3] font-sans text-xs uppercase tracking-wider hover:border-[#C9A86A] transition-colors cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#1A1F1A] border border-[#C9A86A]/40 text-[#EDE6D3] font-sans text-xs uppercase tracking-wider hover:border-[#C9A86A] transition-colors cursor-pointer"
               >
                 <ChevronLeft className="h-4 w-4" />
                 <span>Back</span>
@@ -2612,9 +2612,9 @@ export default function FirstRoundRegistration({
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex items-center gap-2 px-8 py-3 bg-[#C9A86A] text-[#1A1F1A] font-sans font-bold text-xs uppercase tracking-wider hover:bg-[#bfa060] transition-colors cursor-pointer shadow-lg disabled:opacity-50"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-8 py-3 bg-[#C9A86A] text-[#1A1F1A] font-sans font-bold text-xs uppercase tracking-wider hover:bg-[#bfa060] transition-colors cursor-pointer shadow-lg disabled:opacity-50"
               >
-                <CheckSquare className="h-4 w-4" />
+                <CheckSquare className="h-4 w-4 shrink-0" />
                 <span>{loading ? "Lodging Registration..." : "Submit First Round Registration (₹1,299)"}</span>
               </button>
             </div>

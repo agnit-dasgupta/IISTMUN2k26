@@ -54,6 +54,30 @@ html {
   background-color: #1A1F1A;
   color: #EDE6D3;
   font-family: "Jost", sans-serif;
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+}
+
+/* Hide scrollbars cleanly where horizontal touch-scrolling is used */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Prevent automatic viewport zoom on iOS/mobile when focusing form fields */
+@media (max-width: 639px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
 }
 
 /* Tabular lining figures for uniform tags and numeric data using Jost */

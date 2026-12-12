@@ -138,19 +138,19 @@ export default function Home({ setActiveTab }: HomeProps) {
       {/* ========================================================================= */}
       {/* 2. HERO SECTION - HOME WITH COUNTER (FIRST PART ON LANDING PAGE)          */}
       {/* ========================================================================= */}
-      <section className="relative z-10 pt-10 sm:pt-14 md:pt-16 pb-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center" id="hero-landing-section">
+      <section className="relative z-10 pt-6 sm:pt-14 md:pt-16 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center" id="hero-landing-section">
 
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col items-center justify-center space-y-6 sm:space-y-8"
+          className="flex flex-col items-center justify-center space-y-5 sm:space-y-8"
         >
 
           {/* Official Convocation Emblem / Seal */}
           <div className="relative group select-none">
             <div className="absolute -inset-4 sm:-inset-6 bg-gradient-to-tr from-[#C9A86A]/25 via-[#8BA06F]/20 to-[#C9A86A]/25 rounded-full blur-2xl opacity-60 group-hover:opacity-90 transition-opacity duration-700 pointer-events-none" />
-            <div className="relative flex items-center justify-center h-28 w-28 sm:h-36 sm:w-36 md:h-44 md:w-44 rounded-full border border-[#C9A86A]/60 bg-[#1A1F1A]/95 p-3 shadow-2xl backdrop-blur-md ring-1 ring-[#C9A86A]/30 group-hover:border-[#C9A86A] transition-all duration-500">
+            <div className="relative flex items-center justify-center h-24 w-24 sm:h-36 sm:w-36 md:h-44 md:w-44 rounded-full border border-[#C9A86A]/60 bg-[#1A1F1A]/95 p-2.5 sm:p-3 shadow-2xl backdrop-blur-md ring-1 ring-[#C9A86A]/30 group-hover:border-[#C9A86A] transition-all duration-500">
               <img
                 src="/logo-emblem-transparent.png"
                 alt="IIST MUN 2027 Official Seal"
@@ -160,28 +160,28 @@ export default function Home({ setActiveTab }: HomeProps) {
           </div>
 
           {/* Main Display Title & Theme */}
-          <div className="space-y-3">
-            <h1 className="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-[5.5rem] font-normal tracking-wide text-[#EDE6D3] leading-none select-none">
+          <div className="space-y-3 w-full">
+            <h1 className="font-serif text-4xl min-[380px]:text-5xl sm:text-7xl md:text-8xl lg:text-[5.5rem] font-normal tracking-wide text-[#EDE6D3] leading-none select-none">
               IIST MUN <span className="text-[#C9A86A]">2027</span>
             </h1>
-            <div className="flex items-center justify-center gap-3 pt-1">
-              <span className="h-px w-8 sm:w-12 bg-[#C9A86A]/40" />
-              <span className="font-sans text-xs sm:text-sm uppercase tracking-[0.3em] text-[#8A9A7E] font-medium">
+            <div className="flex items-center justify-center gap-2 sm:gap-3 pt-1">
+              <span className="h-px w-6 sm:w-12 bg-[#C9A86A]/40" />
+              <span className="font-sans text-[11px] sm:text-sm uppercase tracking-[0.2em] sm:tracking-[0.3em] text-[#8A9A7E] font-medium">
                 Save &middot; Sustain &middot; Safeguard
               </span>
-              <span className="h-px w-8 sm:w-12 bg-[#C9A86A]/40" />
+              <span className="h-px w-6 sm:w-12 bg-[#C9A86A]/40" />
             </div>
 
             {/* Diplomatic & Sustainable Theme Badges */}
-            <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-              <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#8BA06F] bg-[#4A6048]/25 border border-[#6A7B52]/40 px-3 py-0.5 rounded-full flex items-center gap-1.5 shadow-sm">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#8BA06F] inline-block animate-pulse"></span>
+            <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 pt-1">
+              <span className="font-mono text-[9px] uppercase tracking-[0.12em] sm:tracking-[0.2em] text-[#8BA06F] bg-[#4A6048]/25 border border-[#6A7B52]/40 px-2.5 sm:px-3 py-0.5 rounded-full flex items-center gap-1.5 shadow-sm">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#8BA06F] inline-block animate-pulse shrink-0"></span>
                 Sustainable Space &amp; Earth Diplomacy
               </span>
-              <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#C9A86A] bg-[#C9A86A]/10 border border-[#C9A86A]/35 px-3 py-0.5 rounded-full flex items-center gap-1.5 shadow-sm">
+              <span className="font-mono text-[9px] uppercase tracking-[0.12em] sm:tracking-[0.2em] text-[#C9A86A] bg-[#C9A86A]/10 border border-[#C9A86A]/35 px-2.5 sm:px-3 py-0.5 rounded-full flex items-center gap-1.5 shadow-sm">
                 Harmony, Peace &amp; Global Statecraft
               </span>
-              <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#CFD7D0] bg-[#5A645D]/20 border border-[#8E9991]/35 px-3 py-0.5 rounded-full flex items-center gap-1.5 shadow-sm">
+              <span className="font-mono text-[9px] uppercase tracking-[0.12em] sm:tracking-[0.2em] text-[#CFD7D0] bg-[#5A645D]/20 border border-[#8E9991]/35 px-2.5 sm:px-3 py-0.5 rounded-full flex items-center gap-1.5 shadow-sm">
                 One Earth &middot; One Family &middot; One Future
               </span>
             </div>
@@ -190,57 +190,57 @@ export default function Home({ setActiveTab }: HomeProps) {
           {/* ===================================================================== */}
           {/* MINIMALIST COUNTDOWN CHRONOMETER (UNBOXED & ELEGANT)                  */}
           {/* ===================================================================== */}
-          <div className="w-full max-w-xl mx-auto py-2" id="countdown-counter-section">
+          <div className="w-full max-w-xl mx-auto py-1 sm:py-2" id="countdown-counter-section">
             <div className="flex items-center justify-center gap-2 mb-3 select-none">
-              <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.25em] text-[#C9A86A]">
+              <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.25em] text-[#C9A86A]">
                 January 29 - 31, 2027 &bull; IIST, Thiruvananthapuram
               </span>
             </div>
 
-            <div className="flex items-center justify-center gap-3 sm:gap-7 md:gap-10">
+            <div className="flex items-center justify-center gap-1.5 min-[380px]:gap-3 sm:gap-7 md:gap-10">
 
               {/* DAYS */}
-              <div className="flex flex-col items-center min-w-[52px] sm:min-w-[68px]">
-                <span className="font-serif text-4xl sm:text-6xl md:text-7xl text-[#C9A86A] font-light leading-none select-none tracking-widest tabular-nums">
+              <div className="flex flex-col items-center min-w-[44px] min-[380px]:min-w-[52px] sm:min-w-[68px]">
+                <span className="font-serif text-3xl min-[380px]:text-4xl sm:text-6xl md:text-7xl text-[#C9A86A] font-light leading-none select-none tracking-wider sm:tracking-widest tabular-nums">
                   {String(timeLeft.days).padStart(2, "0")}
                 </span>
-                <span className="font-mono text-[9px] sm:text-[11px] uppercase tracking-[0.25em] text-[#8A9A7E] mt-2 font-medium">
+                <span className="font-mono text-[8px] min-[380px]:text-[9px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.25em] text-[#8A9A7E] mt-1.5 sm:mt-2 font-medium">
                   Days
                 </span>
               </div>
 
-              <span className="font-serif text-2xl sm:text-4xl text-[#C9A86A]/40 pb-5 select-none animate-pulse">:</span>
+              <span className="font-serif text-xl min-[380px]:text-2xl sm:text-4xl text-[#C9A86A]/40 pb-4 sm:pb-5 select-none animate-pulse">:</span>
 
               {/* HOURS */}
-              <div className="flex flex-col items-center min-w-[52px] sm:min-w-[68px]">
-                <span className="font-serif text-4xl sm:text-6xl md:text-7xl text-[#C9A86A] font-light leading-none select-none tracking-widest tabular-nums">
+              <div className="flex flex-col items-center min-w-[44px] min-[380px]:min-w-[52px] sm:min-w-[68px]">
+                <span className="font-serif text-3xl min-[380px]:text-4xl sm:text-6xl md:text-7xl text-[#C9A86A] font-light leading-none select-none tracking-wider sm:tracking-widest tabular-nums">
                   {String(timeLeft.hours).padStart(2, "0")}
                 </span>
-                <span className="font-mono text-[9px] sm:text-[11px] uppercase tracking-[0.25em] text-[#8A9A7E] mt-2 font-medium">
+                <span className="font-mono text-[8px] min-[380px]:text-[9px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.25em] text-[#8A9A7E] mt-1.5 sm:mt-2 font-medium">
                   Hours
                 </span>
               </div>
 
-              <span className="font-serif text-2xl sm:text-4xl text-[#C9A86A]/40 pb-5 select-none animate-pulse">:</span>
+              <span className="font-serif text-xl min-[380px]:text-2xl sm:text-4xl text-[#C9A86A]/40 pb-4 sm:pb-5 select-none animate-pulse">:</span>
 
               {/* MINUTES */}
-              <div className="flex flex-col items-center min-w-[52px] sm:min-w-[68px]">
-                <span className="font-serif text-4xl sm:text-6xl md:text-7xl text-[#C9A86A] font-light leading-none select-none tracking-widest tabular-nums">
+              <div className="flex flex-col items-center min-w-[44px] min-[380px]:min-w-[52px] sm:min-w-[68px]">
+                <span className="font-serif text-3xl min-[380px]:text-4xl sm:text-6xl md:text-7xl text-[#C9A86A] font-light leading-none select-none tracking-wider sm:tracking-widest tabular-nums">
                   {String(timeLeft.minutes).padStart(2, "0")}
                 </span>
-                <span className="font-mono text-[9px] sm:text-[11px] uppercase tracking-[0.25em] text-[#8A9A7E] mt-2 font-medium">
+                <span className="font-mono text-[8px] min-[380px]:text-[9px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.25em] text-[#8A9A7E] mt-1.5 sm:mt-2 font-medium">
                   Minutes
                 </span>
               </div>
 
-              <span className="font-serif text-2xl sm:text-4xl text-[#C9A86A]/40 pb-5 select-none animate-pulse">:</span>
+              <span className="font-serif text-xl min-[380px]:text-2xl sm:text-4xl text-[#C9A86A]/40 pb-4 sm:pb-5 select-none animate-pulse">:</span>
 
               {/* SECONDS */}
-              <div className="flex flex-col items-center min-w-[52px] sm:min-w-[68px]">
-                <span className="font-serif text-4xl sm:text-6xl md:text-7xl text-[#C9A86A] font-light leading-none select-none tracking-widest tabular-nums">
+              <div className="flex flex-col items-center min-w-[44px] min-[380px]:min-w-[52px] sm:min-w-[68px]">
+                <span className="font-serif text-3xl min-[380px]:text-4xl sm:text-6xl md:text-7xl text-[#C9A86A] font-light leading-none select-none tracking-wider sm:tracking-widest tabular-nums">
                   {String(timeLeft.seconds).padStart(2, "0")}
                 </span>
-                <span className="font-mono text-[9px] sm:text-[11px] uppercase tracking-[0.25em] text-[#8A9A7E] mt-2 font-medium">
+                <span className="font-mono text-[8px] min-[380px]:text-[9px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.25em] text-[#8A9A7E] mt-1.5 sm:mt-2 font-medium">
                   Seconds
                 </span>
               </div>
@@ -252,11 +252,11 @@ export default function Home({ setActiveTab }: HomeProps) {
 
 
           {/* Status Notices: Delegate Priority Round, EB, and Campus Ambassador */}
-          <div className="w-full max-w-2xl mx-auto pt-2 sm:pt-4" id="registrations-status-banner">
+          <div className="w-full max-w-3xl mx-auto pt-2 sm:pt-4" id="registrations-status-banner">
             {/* Priority Delegate Registration Highlight Banner */}
 
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5">
 
               {/* Notice 1: School registrations open */}
               <button
@@ -280,7 +280,7 @@ export default function Home({ setActiveTab }: HomeProps) {
                       NOW OPEN
                     </span>
                   </div>
-                  <span className="font-sans text-xs text-[#EDE6D3] font-medium tracking-wide block group-hover:text-[#C9A86A] transition-colors truncate">
+                  <span className="font-sans text-xs text-[#EDE6D3] font-medium tracking-wide block group-hover:text-[#C9A86A] transition-colors leading-snug">
                     Classes 8–12 &bull; ₹999 (₹1,148 with Socials)
                   </span>
                 </div>
@@ -308,8 +308,8 @@ export default function Home({ setActiveTab }: HomeProps) {
                       NOW OPEN
                     </span>
                   </div>
-                  <span className="font-sans text-xs text-[#EDE6D3] font-medium tracking-wide block group-hover:text-[#C9A86A] transition-colors truncate">
-                    University Students & Above &bull; Fees &gt;&gt;
+                  <span className="font-sans text-xs text-[#EDE6D3] font-medium tracking-wide block group-hover:text-[#C9A86A] transition-colors leading-snug">
+                    University Students &amp; Above &bull; ₹1,299
                   </span>
                 </div>
               </button>
@@ -336,8 +336,8 @@ export default function Home({ setActiveTab }: HomeProps) {
                       NOW OPEN
                     </span>
                   </div>
-                  <span className="font-sans text-xs text-[#EDE6D3] font-medium tracking-wide block group-hover:text-[#C9A86A] transition-colors truncate">
-                    Virtual Deliberation
+                  <span className="font-sans text-xs text-[#EDE6D3] font-medium tracking-wide block group-hover:text-[#C9A86A] transition-colors leading-snug">
+                    Virtual Deliberation &bull; 16–17 Jan 2027
                   </span>
                 </div>
               </button>
@@ -346,7 +346,7 @@ export default function Home({ setActiveTab }: HomeProps) {
               <button
                 type="button"
                 onClick={() => {
-                  setActiveTab("register-portal-campus-ambassador");
+                  setActiveTab("register-portal-ca");
                   window.scrollTo({ top: 0, behavior: "smooth" });
                 }}
                 className="border border-[#C9A86A]/70 hover:border-[#C9A86A] bg-[#2E3B2F]/80 hover:bg-[#2E3B2F] p-4 sm:p-5 text-left flex items-start gap-3 shadow-lg group transition-all duration-300 cursor-pointer"
@@ -364,8 +364,8 @@ export default function Home({ setActiveTab }: HomeProps) {
                       NOW OPEN
                     </span>
                   </div>
-                  <span className="font-sans text-xs text-[#EDE6D3] font-medium tracking-wide block group-hover:text-[#C9A86A] transition-colors truncate">
-                    Lead your college delegation
+                  <span className="font-sans text-xs text-[#EDE6D3] font-medium tracking-wide block group-hover:text-[#C9A86A] transition-colors leading-snug">
+                    Lead your college delegation &amp; earn perks
                   </span>
                 </div>
               </button>
@@ -391,14 +391,14 @@ export default function Home({ setActiveTab }: HomeProps) {
       {/* ========================================================================= */}
       {/* 2. ABOUT IIST SECTION (ORDER ITEM #2)                                     */}
       {/* ========================================================================= */}
-      <section className="relative z-10 py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-b border-[#C9A86A]/20" id="about-iist-section">
+      <section className="relative z-10 py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-b border-[#C9A86A]/20" id="about-iist-section">
 
         {/* Symmetrical Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-14">
           <div className="inline-flex items-center justify-center gap-2 mb-3">
 
           </div>
-          <h2 className="font-serif text-3xl sm:text-5xl font-normal text-[#EDE6D3] tracking-wide">
+          <h2 className="font-serif text-2xl sm:text-5xl font-normal text-[#EDE6D3] tracking-wide">
             Indian Institute of Space Science and Technology
           </h2>
           <p className="font-sans text-xs sm:text-sm text-[#8A9A7E] max-w-2xl mx-auto leading-relaxed mt-3">
@@ -407,10 +407,10 @@ export default function Home({ setActiveTab }: HomeProps) {
         </div>
 
         {/* Narrative & Institutional Overview - Symmetrical 2 Columns */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-stretch">
 
           {/* Left Column: Historical Overview & Academic Mission Card */}
-          <div className="border border-[#C9A86A]/40 bg-[#1A1F1A] p-6 sm:p-8 shadow-xl flex flex-col justify-between space-y-6">
+          <div className="border border-[#C9A86A]/40 bg-[#1A1F1A] p-4 sm:p-8 shadow-xl flex flex-col justify-between space-y-6">
             <div className="space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-[#C9A86A]/20">
                 <span className="font-mono text-[10px] uppercase tracking-widest text-[#C9A86A] font-semibold">
@@ -436,14 +436,14 @@ export default function Home({ setActiveTab }: HomeProps) {
               </div>
             </div>
 
-            <div className="pt-4 border-t border-[#C9A86A]/20 flex items-center justify-between font-mono text-[10px] text-[#C9A86A]">
+            <div className="pt-4 border-t border-[#C9A86A]/20 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-[#C9A86A]">
               <span>Department of Space, Govt. of India</span>
               <span>Valiamala, Thiruvananthapuram</span>
             </div>
           </div>
 
           {/* Right Column: IIST Valiamala Campus Aerial View (Replaces Institutional Profile Card) */}
-          <div className="border border-[#C9A86A]/40 bg-[#1A1F1A] p-6 sm:p-8 shadow-xl flex flex-col justify-between space-y-6 group">
+          <div className="border border-[#C9A86A]/40 bg-[#1A1F1A] p-4 sm:p-8 shadow-xl flex flex-col justify-between space-y-6 group">
             <div className="space-y-4 flex-1 flex flex-col">
               <div className="flex items-center justify-between pb-3 border-b border-[#C9A86A]/20">
                 <span className="font-mono text-[10px] uppercase tracking-widest text-[#C9A86A] font-semibold flex items-center gap-2">
@@ -454,7 +454,7 @@ export default function Home({ setActiveTab }: HomeProps) {
               </div>
 
               {/* Campus Image Frame */}
-              <div className="relative flex-1 min-h-[260px] sm:min-h-[290px] w-full overflow-hidden border border-[#C9A86A]/30 bg-[#141814] shadow-inner">
+              <div className="relative flex-1 min-h-[210px] sm:min-h-[290px] w-full overflow-hidden border border-[#C9A86A]/30 bg-[#141814] shadow-inner">
                 <img
                   src="/iist-campus.jpg"
                   alt="Aerial view of the Indian Institute of Space Science and Technology (IIST) campus in Valiamala, Thiruvananthapuram"
@@ -468,7 +468,7 @@ export default function Home({ setActiveTab }: HomeProps) {
               </div>
             </div>
 
-            <div className="pt-4 border-t border-[#C9A86A]/20 flex items-center justify-between font-mono text-[10px] text-[#C9A86A]">
+            <div className="pt-4 border-t border-[#C9A86A]/20 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-[#C9A86A]">
               <span>Valiamala, Thiruvananthapuram</span>
               <span>8.6277&deg; N, 77.0373&deg; E</span>
             </div>
@@ -481,12 +481,12 @@ export default function Home({ setActiveTab }: HomeProps) {
       {/* ========================================================================= */}
       {/* 3. ABOUT IISTMUN SECTION (ORDER ITEM #3)                                  */}
       {/* ========================================================================= */}
-      <section className="relative z-10 py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-b border-[#C9A86A]/20" id="about-iistmun-section">
+      <section className="relative z-10 py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-b border-[#C9A86A]/20" id="about-iistmun-section">
 
         {/* Symmetrical Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-14">
 
-          <h2 className="font-serif text-3xl sm:text-5xl font-normal text-[#EDE6D3] tracking-wide">
+          <h2 className="font-serif text-2xl sm:text-5xl font-normal text-[#EDE6D3] tracking-wide">
             IIST Model United Nations 2027
           </h2>
           <p className="font-sans text-xs sm:text-sm text-[#8A9A7E] max-w-2xl mx-auto leading-relaxed mt-3">
@@ -495,10 +495,10 @@ export default function Home({ setActiveTab }: HomeProps) {
         </div>
 
         {/* Narrative & Thematic Vision - Symmetrical 2 Columns */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-stretch">
 
           {/* Left Column: Diplomatic Legacy Card */}
-          <div className="border border-[#C9A86A]/40 bg-[#1A1F1A] p-6 sm:p-8 shadow-xl flex flex-col justify-between space-y-6">
+          <div className="border border-[#C9A86A]/40 bg-[#1A1F1A] p-4 sm:p-8 shadow-xl flex flex-col justify-between space-y-6">
             <div className="space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-[#C9A86A]/20">
                 <span className="font-mono text-[10px] uppercase tracking-widest text-[#C9A86A] font-semibold">
@@ -523,7 +523,7 @@ export default function Home({ setActiveTab }: HomeProps) {
           </div>
 
           {/* Right Column: Conference Charter Pillars */}
-          <div className="border border-[#C9A86A]/40 bg-[#1A1F1A] p-6 sm:p-8 shadow-xl flex flex-col justify-between space-y-5">
+          <div className="border border-[#C9A86A]/40 bg-[#1A1F1A] p-4 sm:p-8 shadow-xl flex flex-col justify-between space-y-5">
             <div className="space-y-4">
               <span className="font-mono text-[10px] uppercase tracking-widest text-[#C9A86A] font-semibold block pb-3 border-b border-[#C9A86A]/20">
                 Conference Charter &bull; 14th Edition
@@ -569,15 +569,15 @@ export default function Home({ setActiveTab }: HomeProps) {
       {/* ========================================================================= */}
       {/* 5. CONTACT US SECTION (DIPLOMATIC COMMUNICATIONS DESK)                    */}
       {/* ========================================================================= */}
-      <section className="relative z-10 py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-b border-[#C9A86A]/20" id="contact-section">
+      <section className="relative z-10 py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-b border-[#C9A86A]/20" id="contact-section">
 
         {/* Symmetrical Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-14">
           <div className="inline-flex items-center justify-center gap-2 mb-3">
             <span className="h-px w-8 bg-[#C9A86A]/40" />
 
           </div>
-          <h2 className="font-serif text-3xl sm:text-5xl font-normal text-[#EDE6D3] tracking-wide">
+          <h2 className="font-serif text-2xl sm:text-5xl font-normal text-[#EDE6D3] tracking-wide">
             Contact the Secretariat
           </h2>
           <p className="font-sans text-xs sm:text-sm text-[#8A9A7E] max-w-2xl mx-auto leading-relaxed mt-3">
@@ -585,16 +585,16 @@ export default function Home({ setActiveTab }: HomeProps) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-start">
 
           {/* Left Column: Diplomatic Directory (Cards) */}
           <div className="space-y-6">
 
             {/* Card 1: Official Electronic Mail */}
-            <div className="border border-[#C9A86A]/40 bg-[#1A1F1A] p-6 shadow-xl hover:border-[#C9A86A] transition-all">
+            <div className="border border-[#C9A86A]/40 bg-[#1A1F1A] p-4 sm:p-6 shadow-xl hover:border-[#C9A86A] transition-all">
               <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#C9A86A]/20">
                 <div className="flex items-center gap-3">
-                  <div className="h-9 w-9 border border-[#C9A86A] bg-[#2E3B2F] flex items-center justify-center text-[#C9A86A]">
+                  <div className="h-9 w-9 border border-[#C9A86A] bg-[#2E3B2F] flex items-center justify-center text-[#C9A86A] shrink-0">
                     <Mail className="h-4 w-4" />
                   </div>
                   <div>
@@ -606,13 +606,13 @@ export default function Home({ setActiveTab }: HomeProps) {
               </div>
 
               <div className="space-y-3 font-sans text-xs">
-                <div className="flex items-center justify-between pb-2 border-b border-[#8A9A7E]/15">
+                <div className="flex flex-wrap items-center justify-between gap-1.5 pb-2 border-b border-[#8A9A7E]/15">
                   <span className="text-[#8A9A7E]">Official Secretariat Desk</span>
-                  <a href="mailto:support@iistmun.org" className="text-[#C9A86A] hover:underline font-mono text-xs">
+                  <a href="mailto:support@iistmun.org" className="text-[#C9A86A] hover:underline font-mono text-xs break-all">
                     support@iistmun.org
                   </a>
                 </div>
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
                   <span className="text-[#8A9A7E]">Response Window</span>
                   <span className="text-[#EDE6D3]/90 font-mono text-[11px]">Within 24 hours (Working Days)</span>
                 </div>
@@ -620,7 +620,7 @@ export default function Home({ setActiveTab }: HomeProps) {
             </div>
 
             {/* Card 2: Secretariat Contact Numbers (SG & DSG) and Short Form Address */}
-            <div className="border border-[#C9A86A]/40 bg-[#1A1F1A] p-6 shadow-xl hover:border-[#C9A86A] transition-all space-y-5">
+            <div className="border border-[#C9A86A]/40 bg-[#1A1F1A] p-4 sm:p-6 shadow-xl hover:border-[#C9A86A] transition-all space-y-5">
               <div className="flex items-center justify-between pb-3 border-b border-[#C9A86A]/20">
                 <div className="flex items-center gap-3">
                   <div className="h-9 w-9 border border-[#C9A86A] bg-[#2E3B2F] flex items-center justify-center text-[#C9A86A]">
@@ -714,7 +714,7 @@ export default function Home({ setActiveTab }: HomeProps) {
           </div>
 
           {/* Right Column: Interactive Dispatch Form */}
-          <div className="border border-[#C9A86A]/40 bg-[#1A1F1A] p-6 sm:p-8 shadow-xl">
+          <div className="border border-[#C9A86A]/40 bg-[#1A1F1A] p-4 sm:p-8 shadow-xl">
 
             <div className="flex items-center justify-between pb-4 mb-6 border-b border-[#C9A86A]/25">
               <div>
@@ -880,19 +880,19 @@ export default function Home({ setActiveTab }: HomeProps) {
       {/* ========================================================================= */}
       {/* 6. HOW TO REACH IIST SECTION (ORDER ITEM #6 - AFTER CONTACT US)           */}
       {/* ========================================================================= */}
-      <section className="relative z-10 py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto" id="how-to-reach-section">
+      <section className="relative z-10 py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto" id="how-to-reach-section">
         {/* ========================================================================= */}
         {/* 4. INTERACTIVE CAMPUS MAP (ORDER ITEM #4)                                 */}
         {/* ========================================================================= */}
 
 
         {/* Symmetrical Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-14">
           <div className="inline-flex items-center justify-center gap-2 mb-3">
             <span className="h-px w-8 bg-[#C9A86A]/40" />
 
           </div>
-          <h2 className="font-serif text-3xl sm:text-5xl font-normal text-[#EDE6D3] tracking-wide">
+          <h2 className="font-serif text-2xl sm:text-5xl font-normal text-[#EDE6D3] tracking-wide">
             How to Reach IIST
           </h2>
           <p className="font-sans text-xs sm:text-sm text-[#8A9A7E] max-w-2xl mx-auto leading-relaxed mt-3">
@@ -900,7 +900,7 @@ export default function Home({ setActiveTab }: HomeProps) {
           </p>
         </div>
 
-        <div className="relative w-full h-[360px] sm:h-[360px] md:h-[460px] bg-[#1A1F1A] mb-10">
+        <div className="relative w-full h-[260px] sm:h-[360px] md:h-[460px] bg-[#1A1F1A] mb-8 sm:mb-10">
           <iframe
             title="Indian Institute of Space Science and Technology Valiamala Interactive Map"
             src="https://maps.google.com/maps?q=Indian+Institute+of+Space+Science+and+Technology+Valiamala+Thiruvananthapuram&t=&z=15&ie=UTF8&iwloc=&output=embed"

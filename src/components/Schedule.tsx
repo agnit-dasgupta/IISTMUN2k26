@@ -111,7 +111,7 @@ export default function Schedule() {
         </motion.div>
 
         {/* Day Selectors */}
-        <div className="flex justify-start mb-8 border-b border-[#C9A86A]/30 pb-4 gap-2">
+        <div className="grid grid-cols-3 sm:flex sm:justify-start mb-6 sm:mb-8 border-b border-[#C9A86A]/30 pb-4 gap-1.5 sm:gap-2">
           {(["day1", "day2", "day3"] as const).map((day, idx) => {
             const dates = ["Feb 21", "Feb 22", "Feb 23"];
             const labels = ["Day 1 (Friday)", "Day 2 (Saturday)", "Day 3 (Sunday)"];
@@ -121,7 +121,7 @@ export default function Schedule() {
                 key={day}
                 onClick={() => setActiveDay(day)}
                 id={`schedule-tab-${day}`}
-                className={`px-4 py-2 font-sans text-xs uppercase tracking-[0.15em] transition-all cursor-pointer border ${
+                className={`px-2 sm:px-4 py-2 font-sans text-[10px] sm:text-xs uppercase tracking-[0.08em] sm:tracking-[0.15em] transition-all cursor-pointer border text-center ${
                   isActive
                     ? "bg-[#C9A86A] text-[#1A1F1A] border-[#C9A86A] font-semibold"
                     : "border-[#C9A86A]/25 text-[#EDE6D3]/70 hover:border-[#C9A86A] hover:text-[#EDE6D3] bg-[#2E3B2F]/40"
@@ -134,29 +134,29 @@ export default function Schedule() {
         </div>
 
         {/* Selected Day Header */}
-        <div className="mb-8 border border-[#C9A86A]/30 bg-[#2E3B2F] p-4 text-left flex items-center justify-between">
+        <div className="mb-8 border border-[#C9A86A]/30 bg-[#2E3B2F] p-4 text-left flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-[#C9A86A] font-sans text-xs uppercase tracking-[0.2em] font-medium">
-            <Compass className="h-4 w-4" />
+            <Compass className="h-4 w-4 shrink-0" />
             <span>{getActiveDayLabel()}</span>
           </div>
           <span className="font-mono text-[10px] text-[#8A9A7E]">SCHEDULE ACTIVE</span>
         </div>
 
         {/* Timeline list */}
-        <div className="relative border-l border-[#C9A86A]/30 ml-4 sm:ml-6 space-y-6 pb-8 text-left" id="timeline-list">
+        <div className="relative border-l border-[#C9A86A]/30 ml-2.5 sm:ml-6 space-y-5 sm:space-y-6 pb-8 text-left" id="timeline-list">
           {(scheduleData[activeDay] || []).map((event, index) => (
             <motion.div 
               key={index} 
               initial={{ opacity: 0, x: -16 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.4, ease: "easeOut", delay: index * 0.05 }}
-              className="relative pl-8 group"
+              className="relative pl-5 sm:pl-8 group"
             >
               {/* Hairline square pin */}
               <div className="absolute -left-2 top-3 h-3.5 w-3.5 border border-[#C9A86A] bg-[#1A1F1A] group-hover:bg-[#C9A86A] transition-colors" />
 
               {/* Event Card */}
-              <div className="border border-[#C9A86A]/25 bg-[#2E3B2F] p-6 hover:border-[#C9A86A] transition-all shadow-md">
+              <div className="border border-[#C9A86A]/25 bg-[#2E3B2F] p-4 sm:p-6 hover:border-[#C9A86A] transition-all shadow-md">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
                   <div className="flex items-center gap-2">
                     <Clock className="h-3.5 w-3.5 text-[#C9A86A] shrink-0" />

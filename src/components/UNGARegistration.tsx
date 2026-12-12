@@ -699,7 +699,7 @@ export default function UNGARegistration({
             </div>
 
             {/* Verification Status Pill */}
-            <div className="flex items-center justify-center gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-950/70 border border-amber-500/40 text-amber-300 text-xs font-mono font-semibold uppercase tracking-wider">
                 <Clock className="h-3.5 w-3.5 text-amber-400" />
                 Status: {submittedPass.status || "Pending Verification"}
@@ -820,29 +820,29 @@ export default function UNGARegistration({
             </div>
 
             {/* Action CTAs */}
-            <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#8A9A7E]/20">
-              <div className="flex items-center gap-3">
+            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-[#8A9A7E]/20">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
                 <button
                   onClick={handleDownloadReceipt}
                   disabled={isDownloading}
-                  className="px-5 py-2.5 bg-[#C9A86A] hover:bg-[#bfa060] text-[#1A1F1A] font-sans text-xs uppercase tracking-wider font-semibold transition-all cursor-pointer shadow-md flex items-center gap-2 disabled:opacity-50"
+                  className="w-full sm:w-auto px-5 py-2.5 bg-[#C9A86A] hover:bg-[#bfa060] text-[#1A1F1A] font-sans text-xs uppercase tracking-wider font-semibold transition-all cursor-pointer shadow-md flex items-center justify-center gap-2 disabled:opacity-50"
                 >
                   <Download className="h-4 w-4" />
                   <span>{isDownloading ? "Generating PDF..." : "Download Boarding Pass (PDF)"}</span>
                 </button>
                 <button
                   onClick={handleSharePass}
-                  className="px-4 py-2.5 border border-[#8A9A7E]/40 hover:border-[#C9A86A] text-[#EDE6D3] text-xs uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-1.5"
+                  className="w-full sm:w-auto px-4 py-2.5 border border-[#8A9A7E]/40 hover:border-[#C9A86A] text-[#EDE6D3] text-xs uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-1.5"
                 >
                   <Share2 className="h-3.5 w-3.5" />
                   <span>Share Pass</span>
                 </button>
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
                 <button
                   onClick={handleResetRegistration}
-                  className="px-4 py-2 border border-rose-500/40 text-rose-300 hover:bg-rose-950/30 text-xs uppercase tracking-wider transition-colors cursor-pointer"
+                  className="w-full sm:w-auto px-4 py-2.5 sm:py-2 border border-rose-500/40 text-rose-300 hover:bg-rose-950/30 text-xs uppercase tracking-wider transition-colors cursor-pointer text-center"
                 >
                   Register Another Online Delegate
                 </button>
@@ -852,7 +852,7 @@ export default function UNGARegistration({
                       setActiveTab("home");
                       window.scrollTo({ top: 0, behavior: "smooth" });
                     }}
-                    className="px-4 py-2 border border-[#C9A86A] bg-[#C9A86A] text-[#1A1F1A] text-xs uppercase tracking-wider font-semibold hover:bg-[#EDE6D3] transition-colors cursor-pointer"
+                    className="w-full sm:w-auto px-4 py-2.5 sm:py-2 border border-[#C9A86A] bg-[#C9A86A] text-[#1A1F1A] text-xs uppercase tracking-wider font-semibold hover:bg-[#EDE6D3] transition-colors cursor-pointer text-center"
                   >
                     Return to Home
                   </button>
@@ -867,15 +867,15 @@ export default function UNGARegistration({
           <div className="space-y-8">
 
             {/* Stepper Progress Bar */}
-            <div className="border border-[#C9A86A]/30 bg-[#2E3B2F]/40 p-3 sm:p-4 backdrop-blur-md">
-              <div className="grid grid-cols-4 gap-2">
+            <div className="border border-[#C9A86A]/30 bg-[#2E3B2F]/40 p-2.5 sm:p-4 backdrop-blur-md">
+              <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
                 {stepLabels.map((s) => {
                   const isActive = step === s.num;
                   const isDone = step > s.num;
                   return (
                     <div
                       key={s.num}
-                      className={`flex items-center gap-2 p-2 border transition-all text-left ${isActive
+                      className={`flex flex-col sm:flex-row items-center sm:items-center gap-1 sm:gap-2 p-2 border transition-all text-center sm:text-left ${isActive
                         ? "border-[#C9A86A] bg-[#2E3B2F] text-[#EDE6D3] shadow-md"
                         : isDone
                           ? "border-emerald-500/40 bg-emerald-950/20 text-emerald-300"
@@ -892,11 +892,11 @@ export default function UNGARegistration({
                       >
                         {isDone ? <Check className="h-3.5 w-3.5" /> : s.num}
                       </div>
-                      <div className="hidden sm:block min-w-0">
-                        <span className="block text-[9px] uppercase tracking-widest font-mono text-[#8A9A7E]">
+                      <div className="min-w-0 w-full">
+                        <span className="hidden sm:block text-[9px] uppercase tracking-widest font-mono text-[#8A9A7E]">
                           Stage 0{s.num}
                         </span>
-                        <span className="font-sans text-xs font-medium truncate block">
+                        <span className="font-sans text-[10px] sm:text-xs font-medium truncate block">
                           {s.title}
                         </span>
                       </div>
@@ -937,7 +937,7 @@ export default function UNGARegistration({
 
             {/* STAGE 1: PERSONAL CREDENTIALS */}
             {step === 1 && (
-              <div className="border border-[#C9A86A]/30 bg-[#1A1F1A]/95 p-6 sm:p-8 space-y-6">
+              <div className="border border-[#C9A86A]/30 bg-[#1A1F1A]/95 p-4 sm:p-8 space-y-6">
                 <div className="flex items-center justify-between border-b border-[#C9A86A]/20 pb-4">
                   <div>
                     <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#C9A86A] block">
@@ -1153,7 +1153,7 @@ export default function UNGARegistration({
                   <button
                     type="button"
                     onClick={handleNext}
-                    className="px-6 py-2.5 bg-[#C9A86A] hover:bg-[#bfa060] text-[#1A1F1A] font-sans text-xs uppercase tracking-wider font-semibold transition-all cursor-pointer shadow-md flex items-center gap-2"
+                    className="w-full sm:w-auto px-6 py-3 sm:py-2.5 bg-[#C9A86A] hover:bg-[#bfa060] text-[#1A1F1A] font-sans text-xs uppercase tracking-wider font-semibold transition-all cursor-pointer shadow-md flex items-center justify-center gap-2"
                   >
                     <span>Proceed to Academic Dossier</span>
                     <ChevronRight className="h-4 w-4" />
@@ -1164,7 +1164,7 @@ export default function UNGARegistration({
 
             {/* STAGE 2: ACADEMIC CREDENTIALS & ID CARD */}
             {step === 2 && (
-              <div className="border border-[#C9A86A]/30 bg-[#1A1F1A]/95 p-6 sm:p-8 space-y-6">
+              <div className="border border-[#C9A86A]/30 bg-[#1A1F1A]/95 p-4 sm:p-8 space-y-6">
                 <div className="flex items-center justify-between border-b border-[#C9A86A]/20 pb-4">
                   <div>
                     <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#C9A86A] block">
@@ -1261,11 +1261,11 @@ export default function UNGARegistration({
                 </div>
 
                 {/* Back / Next buttons */}
-                <div className="flex items-center justify-between pt-4 border-t border-[#8A9A7E]/20">
+                <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-[#8A9A7E]/20">
                   <button
                     type="button"
                     onClick={handleBack}
-                    className="px-5 py-2.5 border border-[#8A9A7E]/40 text-[#EDE6D3] font-sans text-xs uppercase tracking-wider hover:bg-[#2E3B2F] transition-all cursor-pointer flex items-center gap-1.5"
+                    className="w-full sm:w-auto px-5 py-2.5 border border-[#8A9A7E]/40 text-[#EDE6D3] font-sans text-xs uppercase tracking-wider hover:bg-[#2E3B2F] transition-all cursor-pointer flex items-center justify-center gap-1.5"
                   >
                     <ChevronLeft className="h-4 w-4" />
                     <span>Back</span>
@@ -1274,7 +1274,7 @@ export default function UNGARegistration({
                   <button
                     type="button"
                     onClick={handleNext}
-                    className="px-6 py-2.5 bg-[#C9A86A] hover:bg-[#bfa060] text-[#1A1F1A] font-sans text-xs uppercase tracking-wider font-semibold transition-all cursor-pointer shadow-md flex items-center gap-2"
+                    className="w-full sm:w-auto px-6 py-2.5 bg-[#C9A86A] hover:bg-[#bfa060] text-[#1A1F1A] font-sans text-xs uppercase tracking-wider font-semibold transition-all cursor-pointer shadow-md flex items-center justify-center gap-2"
                   >
                     <span>Proceed to UNGA Preferences</span>
                     <ChevronRight className="h-4 w-4" />
@@ -1285,7 +1285,7 @@ export default function UNGARegistration({
 
             {/* STAGE 3: UNGA PORTFOLIO PREFERENCES & EXPERIENCE */}
             {step === 3 && (
-              <div className="border border-[#C9A86A]/30 bg-[#1A1F1A]/95 p-6 sm:p-8 space-y-6">
+              <div className="border border-[#C9A86A]/30 bg-[#1A1F1A]/95 p-4 sm:p-8 space-y-6">
                 <div className="flex items-center justify-between border-b border-[#C9A86A]/20 pb-4">
                   <div>
                     <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#C9A86A] block">
@@ -1427,11 +1427,11 @@ export default function UNGARegistration({
                 </div>
 
                 {/* Back / Next buttons */}
-                <div className="flex items-center justify-between pt-4 border-t border-[#8A9A7E]/20">
+                <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-[#8A9A7E]/20">
                   <button
                     type="button"
                     onClick={handleBack}
-                    className="px-5 py-2.5 border border-[#8A9A7E]/40 text-[#EDE6D3] font-sans text-xs uppercase tracking-wider hover:bg-[#2E3B2F] transition-all cursor-pointer flex items-center gap-1.5"
+                    className="w-full sm:w-auto px-5 py-2.5 border border-[#8A9A7E]/40 text-[#EDE6D3] font-sans text-xs uppercase tracking-wider hover:bg-[#2E3B2F] transition-all cursor-pointer flex items-center justify-center gap-1.5"
                   >
                     <ChevronLeft className="h-4 w-4" />
                     <span>Back</span>
@@ -1440,7 +1440,7 @@ export default function UNGARegistration({
                   <button
                     type="button"
                     onClick={handleNext}
-                    className="px-6 py-2.5 bg-[#C9A86A] hover:bg-[#bfa060] text-[#1A1F1A] font-sans text-xs uppercase tracking-wider font-semibold transition-all cursor-pointer shadow-md flex items-center gap-2"
+                    className="w-full sm:w-auto px-6 py-2.5 bg-[#C9A86A] hover:bg-[#bfa060] text-[#1A1F1A] font-sans text-xs uppercase tracking-wider font-semibold transition-all cursor-pointer shadow-md flex items-center justify-center gap-2"
                   >
                     <span>Proceed to Fee Payment</span>
                     <ChevronRight className="h-4 w-4" />
@@ -1451,7 +1451,7 @@ export default function UNGARegistration({
 
             {/* STAGE 4: FEE PAYMENT, QR VERIFICATION & SUBMISSION */}
             {step === 4 && (
-              <div className="border border-[#C9A86A]/30 bg-[#1A1F1A]/95 p-6 sm:p-8 space-y-6">
+              <div className="border border-[#C9A86A]/30 bg-[#1A1F1A]/95 p-4 sm:p-8 space-y-6">
                 <div className="flex items-center justify-between border-b border-[#C9A86A]/20 pb-4">
                   <div>
                     <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#C9A86A] block">
@@ -1592,7 +1592,7 @@ export default function UNGARegistration({
                 )}
 
                 {/* Official UPI QR Payment Card */}
-                <div className="border-2 border-[#C9A86A] bg-[#1A1F1A] p-6 text-center relative overflow-hidden shadow-2xl">
+                <div className="border-2 border-[#C9A86A] bg-[#1A1F1A] p-4 sm:p-6 text-center relative overflow-hidden shadow-2xl">
                   <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#C9A86A]/20 border border-[#C9A86A] text-[#C9A86A] text-[10px] font-mono uppercase tracking-widest font-bold mb-4">
                     <QrCode className="h-3.5 w-3.5 text-[#C9A86A]" />
                     <span>OFFICIAL UPI QR PAYMENT</span>
@@ -1623,8 +1623,8 @@ export default function UNGARegistration({
                         <span className="font-sans text-[10px] uppercase tracking-wider text-[#8A9A7E] block">
                           Direct UPI ID
                         </span>
-                        <div className="flex items-center gap-2">
-                          <span className="font-mono text-base font-bold text-[#C9A86A] bg-[#2E3B2F] px-3.5 py-1.5 border border-[#C9A86A]/40 inline-block select-all">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-mono text-sm sm:text-base font-bold text-[#C9A86A] bg-[#2E3B2F] px-3.5 py-1.5 border border-[#C9A86A]/40 inline-block select-all break-all">
                             arnav.tpj@oksbi
                           </span>
                           <button
@@ -1791,12 +1791,12 @@ export default function UNGARegistration({
       {/* MERCHANDISE SELECTION & SIZE CHART MODAL (CONDITIONAL POP-UP FOR NON-IIST DELEGATES) */}
       <AnimatePresence>
         {showMerchModal && (
-          <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/85 backdrop-blur-md p-4 overflow-y-auto">
+          <div className="fixed inset-0 z-[120] flex items-start sm:items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-4 overflow-y-auto">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="relative w-full max-w-3xl bg-[#141814] border-2 border-[#C9A86A] shadow-2xl p-6 sm:p-8 text-left my-8"
+              className="relative w-full max-w-3xl bg-[#141814] border-2 border-[#C9A86A] shadow-2xl p-4 sm:p-8 text-left my-4 sm:my-8"
             >
               <button
                 type="button"

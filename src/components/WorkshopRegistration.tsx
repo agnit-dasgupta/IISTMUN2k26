@@ -367,7 +367,7 @@ export default function WorkshopRegistration({ setActiveTab }: WorkshopRegistrat
                       <UserCheck className="h-3.5 w-3.5 text-[#C9A86A]" />
                       Faculty Advisor / Teacher-in-Charge
                     </div>
-                    <div className="grid grid-cols-2 gap-3 pt-1 border-t border-[#8A9A7E]/20">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-[#8A9A7E]/20">
                       <div>
                         <span className="font-sans text-[8.5px] text-[#8A9A7E] uppercase tracking-wider block">Teacher Name</span>
                         <p className="font-sans text-xs text-[#EDE6D3] font-bold">{registeredDetails.teacherName || "N/A"}</p>
@@ -381,7 +381,7 @@ export default function WorkshopRegistration({ setActiveTab }: WorkshopRegistrat
                     </div>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-2 gap-4 bg-[#1A1F1A] p-3.5 border border-[#8A9A7E]/20">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#1A1F1A] p-3.5 border border-[#8A9A7E]/20">
                     <div>
                       <span className="font-sans text-[8.5px] text-[#8A9A7E] uppercase tracking-wider block font-semibold">Institution</span>
                       <p className="font-sans text-xs text-[#EDE6D3] font-medium truncate mt-0.5">{registeredDetails.institution}</p>
@@ -393,7 +393,7 @@ export default function WorkshopRegistration({ setActiveTab }: WorkshopRegistrat
                   </div>
                 )}
 
-                <div className="grid grid-cols-2 gap-4 pt-1">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
                   <div>
                     <span className="font-sans text-[8.5px] text-[#8A9A7E] uppercase tracking-wider block font-semibold">Masterclass Module</span>
                     <p className="font-serif text-sm text-[#EDE6D3] font-bold mt-0.5">Space Technology & Orbital Diplomacy</p>
@@ -486,7 +486,7 @@ export default function WorkshopRegistration({ setActiveTab }: WorkshopRegistrat
         </div>
       ) : (
         /* Empty Registration Form */
-        <div className="bg-[#2E3B2F] border border-[#C9A86A]/30 p-6 md:p-8 shadow-2xl relative">
+        <div className="bg-[#2E3B2F] border border-[#C9A86A]/30 p-4 sm:p-6 md:p-8 shadow-2xl relative">
           
           <div className="border-b border-[#C9A86A]/20 pb-5 mb-6">
             <div className="flex items-center gap-2 text-[#C9A86A]">
@@ -501,7 +501,7 @@ export default function WorkshopRegistration({ setActiveTab }: WorkshopRegistrat
             </p>
 
             {/* Registration Mode Switcher */}
-            <div className="mt-6 grid grid-cols-2 gap-3 p-1 bg-[#1A1F1A] border border-[#C9A86A]/30">
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 p-1 bg-[#1A1F1A] border border-[#C9A86A]/30">
               <button
                 type="button"
                 onClick={() => setRegType("individual")}
@@ -859,7 +859,7 @@ export default function WorkshopRegistration({ setActiveTab }: WorkshopRegistrat
             )}
 
             {/* Submit buttons */}
-            <div className="flex gap-4 pt-4 border-t border-[#C9A86A]/20">
+            <div className="flex flex-col-reverse sm:flex-row gap-3 sm:gap-4 pt-4 border-t border-[#C9A86A]/20">
               <button
                 type="button"
                 onClick={() => setActiveTab("home")}

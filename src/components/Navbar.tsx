@@ -136,16 +136,16 @@ export default function Navbar({ activeTab, setActiveTab }: NavbarProps) {
         className="sticky top-0 z-50 w-full border-b border-[#C9A86A]/20 bg-[#233124]/90 backdrop-blur-md transition-all duration-300"
         id="main-header-nav"
       >
-        <div className="w-full flex h-20 items-center justify-between px-4 sm:px-6 lg:px-8 xl:px-10 gap-4">
+        <div className="w-full flex h-16 sm:h-20 items-center justify-between px-3 sm:px-6 lg:px-8 xl:px-10 gap-2 sm:gap-4">
 
           {/* Left Edge: Masthead / Brand Mark */}
-          <div className="flex items-center justify-start shrink-0">
+          <div className="flex items-center justify-start min-w-0 shrink">
             <button
               onClick={() => handleNavClick("home", "hero-landing-section")}
-              className="group flex items-center gap-3 sm:gap-3.5 text-left focus:outline-none cursor-pointer select-none py-1"
+              className="group flex items-center gap-2 sm:gap-3.5 text-left focus:outline-none cursor-pointer select-none py-1 min-w-0"
               id="navbar-brand-btn"
             >
-              <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#C9A86A]/70 bg-[#1A1F1A] overflow-hidden p-0.5 shadow-md transition-all duration-300 group-hover:border-[#C9A86A] group-hover:shadow-[0_0_12px_rgba(201,168,106,0.35)]">
+              <div className="relative flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full border border-[#C9A86A]/70 bg-[#1A1F1A] overflow-hidden p-0.5 shadow-md transition-all duration-300 group-hover:border-[#C9A86A] group-hover:shadow-[0_0_12px_rgba(201,168,106,0.35)]">
                 <img
                   src="/logo-emblem-transparent.png"
                   alt="IIST MUN 2027"
@@ -153,16 +153,17 @@ export default function Navbar({ activeTab, setActiveTab }: NavbarProps) {
                 />
               </div>
 
-              <div className="flex flex-col justify-center shrink-0">
-                <div className="flex items-center gap-2 whitespace-nowrap">
-                  <span className="font-serif text-xl sm:text-2xl font-normal tracking-wide text-[#EDE6D3] group-hover:text-[#C9A86A] transition-colors leading-none">
+              <div className="flex flex-col justify-center min-w-0">
+                <div className="flex items-center gap-1.5 sm:gap-2 whitespace-nowrap">
+                  <span className="font-serif text-base min-[380px]:text-lg sm:text-2xl font-normal tracking-wide text-[#EDE6D3] group-hover:text-[#C9A86A] transition-colors leading-none">
                     IIST MUN
                   </span>
-                  <span className="font-sans text-[9px] uppercase tracking-[0.2em] text-[#C9A86A] border border-[#C9A86A]/30 px-1.5 py-0.5 rounded-none bg-[#2E3B2F]/60">
-                    2027 · 14th Ed.
+                  <span className="font-sans text-[8px] sm:text-[9px] uppercase tracking-[0.12em] sm:tracking-[0.2em] text-[#C9A86A] border border-[#C9A86A]/30 px-1 sm:px-1.5 py-0.5 rounded-none bg-[#2E3B2F]/60">
+                    <span className="min-[390px]:hidden">2027</span>
+                    <span className="hidden min-[390px]:inline">2027 · 14th Ed.</span>
                   </span>
                 </div>
-                <span className="text-[10px] font-sans tracking-[0.2em] text-[#8A9A7E] uppercase mt-1 whitespace-nowrap">
+                <span className="text-[8px] sm:text-[10px] font-sans tracking-[0.1em] sm:tracking-[0.2em] text-[#8A9A7E] uppercase mt-0.5 sm:mt-1 whitespace-nowrap truncate">
                   Save · Sustain · Safeguard
                 </span>
               </div>
@@ -252,13 +253,14 @@ export default function Navbar({ activeTab, setActiveTab }: NavbarProps) {
           </div>
 
           {/* Mobile & Tablet Controls */}
-          <div className="flex lg:hidden items-center gap-2 shrink-0">
+          <div className="flex lg:hidden items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               onClick={() => handleNavClick("register-portal")}
               id="mobile-register-btn"
-              className="px-3 py-1.5 text-[11px] font-sans uppercase tracking-wider border border-[#C9A86A] bg-[#C9A86A] text-[#1A1F1A] font-semibold shadow-sm"
+              className="px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-[11px] font-sans uppercase tracking-wider border border-[#C9A86A] bg-[#C9A86A] text-[#1A1F1A] font-semibold shadow-sm whitespace-nowrap cursor-pointer"
             >
-              Register Now
+              <span className="min-[370px]:hidden">Register</span>
+              <span className="hidden min-[370px]:inline">Register Now</span>
             </button>
 
             <button
@@ -267,7 +269,7 @@ export default function Navbar({ activeTab, setActiveTab }: NavbarProps) {
               aria-label="Toggle Navigation Menu"
               id="mobile-menu-toggle-btn"
             >
-              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {mobileMenuOpen ? <X className="h-4 w-4 sm:h-5 sm:w-5" /> : <Menu className="h-4 w-4 sm:h-5 sm:w-5" />}
             </button>
           </div>
         </div>
@@ -302,25 +304,25 @@ export default function Navbar({ activeTab, setActiveTab }: NavbarProps) {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.25 }}
-              className="lg:hidden border-t border-[#C9A86A]/20 bg-[#1A1F1A] p-5 space-y-4"
+              className="lg:hidden border-t border-[#C9A86A]/20 bg-[#1A1F1A] p-4 sm:p-5 space-y-4 overflow-y-auto max-h-[calc(100dvh-7.5rem)]"
               id="mobile-expanded-drawer"
             >
               {user ? (
-                <div className="flex items-center justify-between p-3 border border-[#C9A86A]/25 bg-[#2E3B2F]/50">
-                  <div className="flex items-center gap-2.5">
+                <div className="flex items-center justify-between gap-2 p-3 border border-[#C9A86A]/25 bg-[#2E3B2F]/50">
+                  <div className="flex items-center gap-2.5 min-w-0">
                     {user.photoURL ? (
-                      <img src={user.photoURL} alt="Avatar" className="h-8 w-8 rounded-full border border-[#C9A86A]/40" />
+                      <img src={user.photoURL} alt="Avatar" className="h-8 w-8 rounded-full border border-[#C9A86A]/40 shrink-0" />
                     ) : (
-                      <div className="h-8 w-8 rounded-full bg-[#2E3B2F] border border-[#C9A86A]/40 flex items-center justify-center text-xs text-[#C9A86A] font-serif">
+                      <div className="h-8 w-8 rounded-full bg-[#2E3B2F] border border-[#C9A86A]/40 flex items-center justify-center text-xs text-[#C9A86A] font-serif shrink-0">
                         {user.displayName?.[0] || "D"}
                       </div>
                     )}
-                    <div>
-                      <div className="text-xs font-serif text-[#EDE6D3]">{user.displayName || "Delegate"}</div>
-                      <div className="text-[10px] font-mono text-[#8A9A7E]">{user.email}</div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-serif text-[#EDE6D3] truncate">{user.displayName || "Delegate"}</div>
+                      <div className="text-[10px] font-mono text-[#8A9A7E] truncate">{user.email}</div>
                     </div>
                   </div>
-                  <button onClick={logout} className="text-xs text-[#8A9A7E] hover:text-rose-400 p-1">
+                  <button onClick={logout} className="text-xs text-[#8A9A7E] hover:text-rose-400 p-1 shrink-0 cursor-pointer">
                     Logout
                   </button>
                 </div>

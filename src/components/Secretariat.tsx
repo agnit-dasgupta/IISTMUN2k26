@@ -49,7 +49,7 @@ export default function Secretariat() {
 
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-[100] animate-fade-in flex items-center gap-3 rounded-full border border-cyan-500/30 bg-[#070a12]/95 px-5 py-3 shadow-[0_0_30px_rgba(56,189,248,0.25)] backdrop-blur-xl">
+        <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 z-[100] animate-fade-in flex items-center justify-between sm:justify-start gap-3 rounded-xl sm:rounded-full border border-cyan-500/30 bg-[#070a12]/95 px-4 sm:px-5 py-3 shadow-[0_0_30px_rgba(56,189,248,0.25)] backdrop-blur-xl">
           <CheckCircle2 className="h-4 w-4 text-cyan-400 shrink-0" />
           <span className="font-sans text-xs font-bold text-slate-200">{toastMessage}</span>
           <button onClick={() => setToastMessage(null)} className="text-slate-500 hover:text-white ml-1">

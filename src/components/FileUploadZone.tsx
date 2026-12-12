@@ -346,7 +346,7 @@ export default function FileUploadZone({
           <button
             type="button"
             onClick={onClear}
-            className="p-1.5 text-[#8A9A7E] hover:text-rose-400 hover:bg-rose-950/30 transition-colors border border-transparent hover:border-rose-500/30 cursor-pointer"
+            className="p-1.5 shrink-0 text-[#8A9A7E] hover:text-rose-400 hover:bg-rose-950/30 transition-colors border border-transparent hover:border-rose-500/30 cursor-pointer"
             title="Remove attachment"
           >
             <X className="h-4 w-4" />
@@ -359,18 +359,18 @@ export default function FileUploadZone({
             <Link2 className="h-4 w-4 text-[#C9A86A] shrink-0" />
             <span>Paste Google Drive, OneDrive, or Dropbox Public Link:</span>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-col sm:flex-row gap-2">
             <input
               type="url"
               value={cloudLinkInput}
               onChange={(e) => setCloudLinkInput(e.target.value)}
               placeholder="https://drive.google.com/file/d/..."
-              className="flex-1 bg-[#2E3B2F]/60 border border-[#8A9A7E]/30 px-3 py-2 text-xs text-[#EDE6D3] focus:border-[#C9A86A] focus:outline-none"
+              className="flex-1 bg-[#2E3B2F]/60 border border-[#8A9A7E]/30 px-3 py-2 text-xs text-[#EDE6D3] focus:border-[#C9A86A] focus:outline-none min-w-0"
             />
             <button
               type="button"
               onClick={handleApplyCloudLink}
-              className="px-3.5 py-2 bg-[#C9A86A] hover:bg-[#dfbe7e] text-[#1A1F1A] font-sans font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+              className="w-full sm:w-auto px-3.5 py-2 bg-[#C9A86A] hover:bg-[#dfbe7e] text-[#1A1F1A] font-sans font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer shrink-0"
             >
               Attach Link
             </button>
@@ -386,7 +386,7 @@ export default function FileUploadZone({
           onDragLeave={handleDragLeave}
           onDrop={handleDrop}
           onClick={() => fileInputRef.current?.click()}
-          className={`relative border-2 border-dashed p-5 text-center cursor-pointer transition-all duration-200 select-none ${
+          className={`relative border-2 border-dashed p-4 sm:p-5 text-center cursor-pointer transition-all duration-200 select-none ${
             isDragging
               ? "border-[#C9A86A] bg-[#C9A86A]/10 scale-[1.01]"
               : error || uploadError

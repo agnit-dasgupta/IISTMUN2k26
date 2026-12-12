@@ -73,15 +73,15 @@ export default function MarqueeTicker({ setActiveTab }: MarqueeTickerProps) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, delay: 1.5, ease: "easeOut" }}
       onClick={handleRegisterClick}
-      className="relative z-30 w-full overflow-hidden border-b border-[#C9A86A]/30 bg-[#162117]/95 backdrop-blur-md py-2.5 sm:py-3 select-none font-sans cursor-pointer group hover:bg-[#1A261B] transition-colors"
+      className="relative z-30 w-full overflow-hidden border-b border-[#C9A86A]/30 bg-[#162117]/95 backdrop-blur-md py-2 sm:py-3 select-none font-sans cursor-pointer group hover:bg-[#1A261B] transition-colors"
       id="live-marquee-ticker"
       role="region"
       aria-label="Announcement: UNGA (Online Committee) and Campus Ambassador registrations are now open; Priority Round registrations are closed"
       title="UNGA (Online Committee) & Campus Ambassador Registrations Open • Click to view registration portal"
     >
       {/* Left/Right Edge Gradient Fades for cinematic entry & exit */}
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-[#162117] to-transparent z-10" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-[#162117] to-transparent z-10" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-6 sm:w-20 md:w-28 bg-gradient-to-r from-[#162117] to-transparent z-10" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-6 sm:w-20 md:w-28 bg-gradient-to-l from-[#162117] to-transparent z-10" />
 
       <div className="animate-marquee flex items-center">
         {sequence.map((item, idx) => {
@@ -91,7 +91,7 @@ export default function MarqueeTicker({ setActiveTab }: MarqueeTickerProps) {
             <div
               key={idx}
               onClick={(e) => handleItemClick(e, item.targetTab)}
-              className="flex items-center gap-3 px-6 sm:px-8 font-sans text-xs tracking-wider uppercase text-[#EDE6D3]/90 whitespace-nowrap transition-colors hover:text-white"
+              className="flex items-center gap-2.5 sm:gap-3 px-4 sm:px-8 font-sans text-[11px] sm:text-xs tracking-wider uppercase text-[#EDE6D3]/90 whitespace-nowrap transition-colors hover:text-white"
             >
               {/* Pulsing / Static Status Tag */}
               <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-none text-[10px] font-mono font-semibold border ${(item as any).closed

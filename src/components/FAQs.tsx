@@ -130,10 +130,10 @@ export default function FAQs() {
                 >
                   <button
                     onClick={() => toggleAccordion(index)}
-                    className="w-full flex items-center justify-between p-5 text-left font-serif text-lg sm:text-xl text-[#EDE6D3] hover:text-[#C9A86A] transition-colors cursor-pointer"
+                    className="w-full flex items-center justify-between p-4 sm:p-5 text-left font-serif text-base sm:text-xl text-[#EDE6D3] hover:text-[#C9A86A] transition-colors cursor-pointer"
                   >
-                    <span className="flex items-center gap-3 pr-4">
-                      <HelpCircle className="h-4 w-4 text-[#C9A86A] shrink-0" />
+                    <span className="flex items-start sm:items-center gap-2.5 sm:gap-3 pr-3 sm:pr-4">
+                      <HelpCircle className="h-4 w-4 text-[#C9A86A] shrink-0 mt-1 sm:mt-0" />
                       <span>{faq.question}</span>
                     </span>
                     {isOpen ? (
@@ -144,8 +144,8 @@ export default function FAQs() {
                   </button>
 
                   {isOpen && (
-                    <div className="px-5 pb-5 pt-1 border-t border-[#C9A86A]/15 text-left">
-                      <p className="font-sans text-xs sm:text-sm text-[#EDE6D3]/85 leading-relaxed pl-7 font-light">
+                    <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-2 sm:pt-1 border-t border-[#C9A86A]/15 text-left">
+                      <p className="font-sans text-xs sm:text-sm text-[#EDE6D3]/85 leading-relaxed pl-0 sm:pl-7 font-light">
                         {faq.answer}
                       </p>
                     </div>
@@ -161,7 +161,7 @@ export default function FAQs() {
         </div>
 
         {/* Contact Helpdesk Box */}
-        <div className="mt-12 border border-[#C9A86A]/40 bg-[#1A1F1A] p-6 flex flex-col sm:flex-row gap-4 items-center justify-between text-left shadow-lg">
+        <div className="mt-12 border border-[#C9A86A]/40 bg-[#1A1F1A] p-5 sm:p-6 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between text-left shadow-lg">
           <div className="flex gap-3 items-center">
             <Mail className="h-5 w-5 text-[#C9A86A] shrink-0" />
             <div>
@@ -171,7 +171,7 @@ export default function FAQs() {
           </div>
           <a
             href="mailto:support@iistmun.org"
-            className="px-5 py-2.5 bg-[#C9A86A] text-[#1A1F1A] font-sans text-xs font-semibold uppercase tracking-wider hover:bg-[#dfbe7e] transition-all whitespace-nowrap"
+            className="w-full sm:w-auto text-center px-5 py-2.5 bg-[#C9A86A] text-[#1A1F1A] font-sans text-xs font-semibold uppercase tracking-wider hover:bg-[#dfbe7e] transition-all whitespace-nowrap"
           >
             Contact Secretariat
           </a>

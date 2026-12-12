@@ -102,7 +102,7 @@ export default function Committees() {
                 <div
                   id={`com-card-${com.id}`}
                   onClick={() => setSelectedCommittee(com)}
-                  className="border border-[#C9A86A]/30 bg-[#2E3B2F] p-8 flex flex-col justify-between cursor-pointer hover:border-[#C9A86A] transition-all group relative shadow-lg"
+                  className="border border-[#C9A86A]/30 bg-[#2E3B2F] p-5 sm:p-8 flex flex-col justify-between cursor-pointer hover:border-[#C9A86A] transition-all group relative shadow-lg"
                 >
                   <div>
                     {/* Header: Abbr & Engraved Sigil */}
@@ -158,7 +158,7 @@ export default function Committees() {
                   </div>
 
                   {/* Footer & Board Preview */}
-                  <div className="mt-8 flex items-center justify-between border-t border-[#C9A86A]/20 pt-4">
+                  <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row sm:items-center items-start justify-between gap-2 border-t border-[#C9A86A]/20 pt-4">
                     <div className="flex items-center gap-2">
                       <span className="font-sans text-[10px] text-[#8A9A7E] uppercase tracking-wider">Executive Board:</span>
                       <span className="font-sans text-xs text-[#EDE6D3] font-medium">
@@ -183,8 +183,8 @@ export default function Committees() {
         const SigilComponent = SIGIL_MAP[selectedCommittee.logo] || BookOpen;
 
         return (
-          <div className="fixed inset-0 z-[100] overflow-y-auto bg-[#141814]/90 backdrop-blur-sm p-4 flex items-center justify-center" id="committee-detail-modal">
-            <div className="relative w-full max-w-2xl border-2 border-[#C9A86A] bg-[#2E3B2F] p-6 sm:p-8 shadow-2xl my-8 text-left">
+          <div className="fixed inset-0 z-[100] overflow-y-auto bg-[#141814]/90 backdrop-blur-sm p-3 sm:p-4 flex items-start sm:items-center justify-center" id="committee-detail-modal">
+            <div className="relative w-full max-w-2xl border-2 border-[#C9A86A] bg-[#2E3B2F] p-4 sm:p-8 shadow-2xl my-4 sm:my-8 text-left">
               
               {/* Corner Engraved Markings */}
               <div className="absolute top-2 left-3 text-[9px] font-mono text-[#C9A86A]/40">ACADEMIC-BRIEF // IIST</div>

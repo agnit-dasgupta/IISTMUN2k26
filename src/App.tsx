@@ -30,7 +30,7 @@ const getInitialTab = () => {
       "home", "secretariat", "committees", "matrix", "schedule", "faq",
       "register-portal", "register-portal-first-round", "register-first-round", "first-round",
       "register-portal-school", "register-school", "register-portal-priority", "register-portal-unga",
-      "register-portal-eb", "register-portal-ca", "register", "register-unga",
+      "register-portal-eb", "register-portal-ca", "register-portal-campus-ambassador", "register", "register-unga",
       "workshop-register", "admin", "accommodation", "about"
     ];
     if (validTabs.includes(path)) {
@@ -109,6 +109,7 @@ export default function App() {
       case "register-unga":
         return <RegisterPortal initialPortalTab="unga" initialPreference={initialPreference} clearInitialPreference={() => setInitialPreference(null)} setActiveTab={handleTabChange} />;
       case "register-portal-ca":
+      case "register-portal-campus-ambassador":
         return <RegisterPortal initialPortalTab="campus-ambassador" initialPreference={initialPreference} clearInitialPreference={() => setInitialPreference(null)} setActiveTab={handleTabChange} />;
       case "register":
         return <Registration
@@ -139,7 +140,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-hidden flex flex-col bg-[#1A1F1A] text-[#EDE6D3] selection:bg-[#F8C8DC]/30 selection:text-[#EDE6D3] paper-grain font-sans relative">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-[#1A1F1A] text-[#EDE6D3] selection:bg-[#F8C8DC]/30 selection:text-[#EDE6D3] paper-grain font-sans relative">
 
       {/* Growing Cherry Blossom Background Branches & Cascading Petals */}
       <CherryBlossomBackground />
@@ -175,7 +176,7 @@ export default function App() {
                   />
                 </div>
                 <div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="font-serif text-xl font-normal text-[#EDE6D3] tracking-wide block">
                       IIST MUN <span className="text-[#C9A86A]">2027</span>
                     </span>
@@ -272,7 +273,7 @@ export default function App() {
           </div>
 
           {/* Subfooter */}
-          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="text-left">
               <span className="block font-sans text-[10px] uppercase tracking-[0.15em] text-[#8A9A7E]/70 font-medium">
                 &copy; 2027 IIST MODEL UNITED NATIONS. ALL RIGHTS RESERVED.
@@ -284,7 +285,7 @@ export default function App() {
 
             <button
               onClick={handleScrollToTop}
-              className="group flex items-center gap-1.5 font-sans text-[10px] font-medium uppercase tracking-[0.18em] text-[#8A9A7E] hover:text-[#EDE6D3] transition-all border border-[#C9A86A]/30 hover:border-[#C9A86A] px-4 py-2 bg-[#2E3B2F]/40 cursor-pointer"
+              className="group w-full sm:w-auto flex items-center justify-center gap-1.5 font-sans text-[10px] font-medium uppercase tracking-[0.18em] text-[#8A9A7E] hover:text-[#EDE6D3] transition-all border border-[#C9A86A]/30 hover:border-[#C9A86A] px-4 py-2.5 sm:py-2 bg-[#2E3B2F]/40 cursor-pointer"
               id="back-to-orbit-btn"
             >
               Return to Top

@@ -322,9 +322,9 @@ export default function Accommodation({ setActiveTab }: AccommodationProps) {
   };
 
   return (
-    <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-10 sm:py-16 text-left font-sans">
+    <div className="mx-auto max-w-5xl px-3 sm:px-6 lg:px-8 py-6 sm:py-14 text-left font-sans">
       {/* Return Navigation */}
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-5 sm:mb-6">
         <button
           onClick={() => {
             setActiveTab("home");
@@ -336,13 +336,13 @@ export default function Accommodation({ setActiveTab }: AccommodationProps) {
           <span>Return to Conference Home</span>
         </button>
 
-        <span className="font-mono text-[10px] text-[#C9A86A] uppercase tracking-widest border border-[#C9A86A]/30 bg-[#2E3B2F]/40 px-2.5 py-1">
+        <span className="font-mono text-[9px] sm:text-[10px] text-[#C9A86A] uppercase tracking-widest border border-[#C9A86A]/30 bg-[#2E3B2F]/40 px-2.5 py-1">
           IIST MUN 2027 &bull; DIPLOMATIC LODGING
         </span>
       </div>
 
       {/* Hero Header Banner */}
-      <div className="relative border border-[#C9A86A]/30 bg-[#233124]/90 backdrop-blur-md p-6 sm:p-8 lg:p-10 mb-8 overflow-hidden shadow-2xl">
+      <div className="relative border border-[#C9A86A]/30 bg-[#233124]/90 backdrop-blur-md p-4 sm:p-8 lg:p-10 mb-6 sm:mb-8 overflow-hidden shadow-2xl">
         <div className="relative z-10 max-w-3xl space-y-4">
           <div className="flex flex-wrap items-center gap-2.5">
 
@@ -379,8 +379,8 @@ export default function Accommodation({ setActiveTab }: AccommodationProps) {
         </div>
 
         {/* Decorative background watermark */}
-        <div className="absolute -right-10 -bottom-10 opacity-10 pointer-events-none">
-          <Bed className="w-72 h-72 text-[#C9A86A]" />
+        <div className="absolute -right-8 -bottom-8 sm:-right-10 sm:-bottom-10 opacity-10 pointer-events-none">
+          <Bed className="w-44 h-44 sm:w-72 sm:h-72 text-[#C9A86A]" />
         </div>
       </div>
 
@@ -520,13 +520,13 @@ export default function Accommodation({ setActiveTab }: AccommodationProps) {
       {/* Main Accommodation Form */}
       <form onSubmit={handleSubmit} className="space-y-10" id="accommodation-booking-form">
         {/* SECTION 1: GENDER SELECTION & ALLOTMENT CATEGORY */}
-        <section className="border border-[#C9A86A]/30 bg-[#233124]/70 p-6 sm:p-8 shadow-xl relative">
-          <div className="flex items-center justify-between mb-5 border-b border-[#8A9A7E]/20 pb-3">
+        <section className="border border-[#C9A86A]/30 bg-[#233124]/70 p-4 sm:p-8 shadow-xl relative">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 border-b border-[#8A9A7E]/20 pb-3">
             <div>
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C9A86A] block">
                 STAGE 01 &bull; SEAT DESIGNATION
               </span>
-              <h2 className="font-serif text-2xl text-[#EDE6D3] font-normal">
+              <h2 className="font-serif text-xl sm:text-2xl text-[#EDE6D3] font-normal">
                 Section 1: Select Gender &amp; Lodging Scope
               </h2>
             </div>
@@ -553,7 +553,7 @@ export default function Accommodation({ setActiveTab }: AccommodationProps) {
             {/* Female Selection Card */}
             <div
               onClick={() => setGender("female")}
-              className={`p-6 border-2 transition-all duration-300 cursor-pointer relative overflow-hidden text-left ${gender === "female"
+              className={`p-4 sm:p-6 border-2 transition-all duration-300 cursor-pointer relative overflow-hidden text-left ${gender === "female"
                 ? "border-[#C9A86A] bg-[#2E3B2F] shadow-[0_0_20px_rgba(201,168,106,0.18)]"
                 : "border-[#8A9A7E]/30 bg-[#1A1F1A]/80 hover:border-[#C9A86A]/50 hover:bg-[#2E3B2F]/30"
                 }`}
@@ -601,7 +601,7 @@ export default function Accommodation({ setActiveTab }: AccommodationProps) {
                 Secure hostel quarters inside IIST Campus.
               </p>
 
-              <div className="flex items-center justify-between pt-3 border-t border-[#8A9A7E]/20 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#8A9A7E]/20 text-xs">
                 <div>
                   <span className="text-[10px] text-[#8A9A7E] block uppercase">Lodging Fee</span>
                   <span className="font-mono text-base font-bold text-[#C9A86A]">
@@ -626,7 +626,7 @@ export default function Accommodation({ setActiveTab }: AccommodationProps) {
             {/* Male Selection Card */}
             <div
               onClick={() => setGender("male")}
-              className={`p-6 border-2 transition-all duration-300 cursor-pointer relative overflow-hidden text-left ${gender === "male"
+              className={`p-4 sm:p-6 border-2 transition-all duration-300 cursor-pointer relative overflow-hidden text-left ${gender === "male"
                 ? "border-[#C9A86A] bg-[#2E3B2F] shadow-[0_0_20px_rgba(201,168,106,0.18)]"
                 : "border-[#8A9A7E]/30 bg-[#1A1F1A]/80 hover:border-[#C9A86A]/50 hover:bg-[#2E3B2F]/30"
                 }`}
@@ -674,7 +674,7 @@ export default function Accommodation({ setActiveTab }: AccommodationProps) {
                 Partner hotel rooms near campus.
               </p>
 
-              <div className="flex items-center justify-between pt-3 border-t border-[#8A9A7E]/20 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#8A9A7E]/20 text-xs">
                 <div>
                   <span className="text-[10px] text-[#8A9A7E] block uppercase">Lodging Fee</span>
                   <span className="font-mono text-base font-bold text-[#C9A86A]">
@@ -699,17 +699,17 @@ export default function Accommodation({ setActiveTab }: AccommodationProps) {
         </section>
 
         {/* SECTION 2: MANDATORY DELEGATE IDENTIFICATION */}
-        <section className="border border-[#C9A86A]/30 bg-[#233124]/70 p-6 sm:p-8 shadow-xl relative">
-          <div className="flex items-center justify-between mb-5 border-b border-[#8A9A7E]/20 pb-3">
+        <section className="border border-[#C9A86A]/30 bg-[#233124]/70 p-4 sm:p-8 shadow-xl relative">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 border-b border-[#8A9A7E]/20 pb-3">
             <div>
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C9A86A] block">
                 STAGE 02 &bull; DELEGATE DOSSIER
               </span>
-              <h2 className="font-serif text-2xl text-[#EDE6D3] font-normal">
+              <h2 className="font-serif text-xl sm:text-2xl text-[#EDE6D3] font-normal">
                 Section 2: Personal Identification &amp; Aadhar Verification
               </h2>
             </div>
-            <span className="text-[10px] font-mono text-[#C9A86A] uppercase px-2 py-0.5 border border-[#C9A86A]/30 bg-[#1A1F1A]">
+            <span className="text-[10px] font-mono text-[#C9A86A] uppercase px-2 py-0.5 border border-[#C9A86A]/30 bg-[#1A1F1A] self-start sm:self-auto shrink-0">
               Required Credentials
             </span>
           </div>
@@ -850,17 +850,17 @@ export default function Accommodation({ setActiveTab }: AccommodationProps) {
         </section>
 
         {/* SECTION 3: QR CODE PAYMENT & TRANSACTION CLEARANCE */}
-        <section className="border border-[#C9A86A]/30 bg-[#233124]/70 p-6 sm:p-8 shadow-xl relative">
-          <div className="flex items-center justify-between mb-5 border-b border-[#8A9A7E]/20 pb-3">
+        <section className="border border-[#C9A86A]/30 bg-[#233124]/70 p-4 sm:p-8 shadow-xl relative">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 border-b border-[#8A9A7E]/20 pb-3">
             <div>
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C9A86A] block">
                 STAGE 03 &bull; FINANCIAL CLEARANCE
               </span>
-              <h2 className="font-serif text-2xl text-[#EDE6D3] font-normal">
+              <h2 className="font-serif text-xl sm:text-2xl text-[#EDE6D3] font-normal">
                 Section 3: UPI QR Payment &amp; Remittance Proof
               </h2>
             </div>
-            <span className="text-[10px] font-mono text-[#C9A86A] uppercase px-2 py-0.5 border border-[#C9A86A]/30 bg-[#1A1F1A]">
+            <span className="text-[10px] font-mono text-[#C9A86A] uppercase px-2 py-0.5 border border-[#C9A86A]/30 bg-[#1A1F1A] self-start sm:self-auto shrink-0">
               Official Remittance
             </span>
           </div>
@@ -871,7 +871,7 @@ export default function Accommodation({ setActiveTab }: AccommodationProps) {
           </p>
 
           {/* Payment Card & QR Display */}
-          <div className="border-2 border-[#C9A86A] bg-[#1A1F1A] p-6 text-center relative overflow-hidden shadow-2xl mb-8">
+          <div className="border-2 border-[#C9A86A] bg-[#1A1F1A] p-4 sm:p-6 text-center relative overflow-hidden shadow-2xl mb-6 sm:mb-8">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#C9A86A]/20 border border-[#C9A86A] text-[#C9A86A] text-[10px] font-mono uppercase tracking-widest font-bold mb-5">
               <QrCode className="h-3.5 w-3.5 text-[#C9A86A]" />
               <span>OFFICIAL IIST MUN ACCOMMODATION UPI QR</span>
@@ -906,8 +906,8 @@ export default function Accommodation({ setActiveTab }: AccommodationProps) {
                   <span className="font-sans text-[10px] uppercase tracking-wider text-[#8A9A7E] block">
                     Direct UPI ID
                   </span>
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-base font-bold text-[#C9A86A] bg-[#2E3B2F] px-3.5 py-1.5 border border-[#C9A86A]/40 inline-block select-all">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-mono text-sm sm:text-base font-bold text-[#C9A86A] bg-[#2E3B2F] px-3.5 py-1.5 border border-[#C9A86A]/40 inline-block select-all break-all">
                       arnav.tpj@oksbi
                     </span>
                     <button
@@ -1053,7 +1053,7 @@ export default function Accommodation({ setActiveTab }: AccommodationProps) {
         </section>
 
         {/* SECTION 4: CODE OF CONDUCT & SUBMIT */}
-        <div className="border border-[#C9A86A]/40 bg-[#1A1F1A] p-6 space-y-5">
+        <div className="border border-[#C9A86A]/40 bg-[#1A1F1A] p-4 sm:p-6 space-y-5">
           {/* Accommodation Policy Document Banner */}
           <div className="border border-[#C9A86A]/30 bg-[#233124]/50 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3">
@@ -1074,7 +1074,7 @@ export default function Accommodation({ setActiveTab }: AccommodationProps) {
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-2 self-start sm:self-center shrink-0">
+            <div className="flex flex-wrap items-center gap-2 self-stretch sm:self-center shrink-0">
               <a
                 href="/Accommodation_Policy.pdf"
                 target="_blank"
@@ -1138,7 +1138,7 @@ export default function Accommodation({ setActiveTab }: AccommodationProps) {
             <button
               type="submit"
               disabled={isSubmitting}
-              className={`w-full sm:w-auto px-8 py-3.5 text-xs font-sans font-bold uppercase tracking-[0.2em] border transition-all duration-200 cursor-pointer shadow-xl flex items-center justify-center gap-2 ${isSubmitting
+              className={`w-full sm:w-auto px-4 sm:px-8 py-3.5 text-[11px] sm:text-xs font-sans font-bold uppercase tracking-[0.12em] sm:tracking-[0.2em] border transition-all duration-200 cursor-pointer shadow-xl flex items-center justify-center gap-2 ${isSubmitting
                 ? "border-[#8A9A7E]/40 bg-[#2E3B2F] text-[#8A9A7E] cursor-wait"
                 : "border-[#C9A86A] bg-[#C9A86A] text-[#1A1F1A] hover:bg-[#EDE6D3] hover:text-[#1A1F1A]"
                 }`}

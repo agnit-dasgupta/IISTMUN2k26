@@ -552,7 +552,7 @@ export default function SchoolRegistration({
     const p3 = COMMITTEES.find(c => c.id === submittedPass.pref3Committee);
 
     return (
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 py-10 text-left">
+      <div className={embedded ? "py-4 text-left" : "mx-auto max-w-4xl px-4 sm:px-6 py-8 sm:py-10 text-left"}>
         {/* Navigation Bar */}
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
           <button
@@ -744,8 +744,8 @@ export default function SchoolRegistration({
           </div>
 
           {/* Footer with Security QR Stamp */}
-          <div className="border-t border-[#C9A86A]/30 pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#8A9A7E]">
-            <div className="flex items-center gap-3">
+          <div className="border-t border-[#C9A86A]/30 pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono text-[#8A9A7E]">
+            <div className="flex flex-col min-[420px]:flex-row items-start min-[420px]:items-center gap-3">
               <QRCodeDisplay
                 uniqueId={submittedPass.id}
                 candidateName={submittedPass.name}
@@ -767,7 +767,7 @@ export default function SchoolRegistration({
               </div>
             </div>
 
-            <div className="text-right">
+            <div className="text-left sm:text-right">
 
               <span className="text-[9px] text-[#8A9A7E] block">
                 Lodged at: {submittedPass.timestamp || "Official Record"}
@@ -849,7 +849,7 @@ export default function SchoolRegistration({
 
   // Active form view
   return (
-    <div className="mx-auto max-w-4xl px-4 sm:px-6 py-6 text-left">
+    <div className={embedded ? "py-2 sm:py-4 text-left" : "mx-auto max-w-4xl px-4 sm:px-6 py-6 text-left"}>
       {/* Existing Submission on File Banner */}
       {submittedPass && !viewingPass && (
         <div className="bg-[#1A1F1A] border border-[#C9A86A] p-4 sm:p-5 mb-6 shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -892,7 +892,7 @@ export default function SchoolRegistration({
       )}
 
       {/* Hero Header */}
-      <div className="bg-[#233124] border border-[#C9A86A] p-6 sm:p-8 mb-8 shadow-xl relative overflow-hidden">
+      <div className="bg-[#233124] border border-[#C9A86A] p-4 sm:p-8 mb-6 sm:mb-8 shadow-xl relative overflow-hidden">
         <div className="relative z-10 max-w-2xl space-y-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#C9A86A] bg-[#1A1F1A] border border-[#C9A86A]/40 px-2.5 py-1">
@@ -930,51 +930,51 @@ export default function SchoolRegistration({
       </div>
 
       {/* Multi-Step Stepper Header */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 mb-8">
+      <div className="grid grid-cols-3 gap-1.5 sm:gap-3 mb-6 sm:mb-8">
         <div
           onClick={() => step > 1 && setStep(1)}
-          className={`p-3 sm:p-4 border transition-all text-left cursor-pointer ${step === 1
+          className={`p-2.5 sm:p-4 border transition-all text-left cursor-pointer ${step === 1
             ? "border-[#C9A86A] bg-[#2E3B2F]"
             : step > 1
               ? "border-[#8A9A7E]/50 bg-[#1A1F1A] hover:border-[#C9A86A]/50"
               : "border-[#8A9A7E]/20 bg-[#1A1F1A]/50 opacity-60"
             }`}
         >
-          <span className="font-mono text-[9px] uppercase tracking-wider text-[#C9A86A] block">
+          <span className="font-mono text-[8px] sm:text-[9px] uppercase tracking-wider text-[#C9A86A] block">
             STEP 01
           </span>
-          <span className="font-serif text-xs sm:text-sm text-[#EDE6D3] font-medium block mt-0.5">
+          <span className="font-serif text-[11px] sm:text-sm text-[#EDE6D3] font-medium block mt-0.5 leading-tight">
             Student &amp; Guardian
           </span>
         </div>
 
         <div
           onClick={() => step > 2 && setStep(2)}
-          className={`p-3 sm:p-4 border transition-all text-left cursor-pointer ${step === 2
+          className={`p-2.5 sm:p-4 border transition-all text-left cursor-pointer ${step === 2
             ? "border-[#C9A86A] bg-[#2E3B2F]"
             : step > 2
               ? "border-[#8A9A7E]/50 bg-[#1A1F1A] hover:border-[#C9A86A]/50"
               : "border-[#8A9A7E]/20 bg-[#1A1F1A]/50 opacity-60"
             }`}
         >
-          <span className="font-mono text-[9px] uppercase tracking-wider text-[#C9A86A] block">
+          <span className="font-mono text-[8px] sm:text-[9px] uppercase tracking-wider text-[#C9A86A] block">
             STEP 02
           </span>
-          <span className="font-serif text-xs sm:text-sm text-[#EDE6D3] font-medium block mt-0.5">
+          <span className="font-serif text-[11px] sm:text-sm text-[#EDE6D3] font-medium block mt-0.5 leading-tight">
             School &amp; Verification
           </span>
         </div>
 
         <div
-          className={`p-3 sm:p-4 border transition-all text-left ${step === 3
+          className={`p-2.5 sm:p-4 border transition-all text-left ${step === 3
             ? "border-[#C9A86A] bg-[#2E3B2F]"
             : "border-[#8A9A7E]/20 bg-[#1A1F1A]/50 opacity-60"
             }`}
         >
-          <span className="font-mono text-[9px] uppercase tracking-wider text-[#C9A86A] block">
+          <span className="font-mono text-[8px] sm:text-[9px] uppercase tracking-wider text-[#C9A86A] block">
             STEP 03
           </span>
-          <span className="font-serif text-xs sm:text-sm text-[#EDE6D3] font-medium block mt-0.5">
+          <span className="font-serif text-[11px] sm:text-sm text-[#EDE6D3] font-medium block mt-0.5 leading-tight">
             Chambers &amp; Socials
           </span>
         </div>
@@ -1008,7 +1008,7 @@ export default function SchoolRegistration({
           </button>
         </div>
       ) : (
-        <div className="border border-[#C9A86A]/30 bg-[#1A1F1A]/70 px-4 py-2.5 mb-6 flex items-center justify-between gap-3 text-xs">
+        <div className="border border-[#C9A86A]/30 bg-[#1A1F1A]/70 px-4 py-2.5 mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-2 text-[#8A9A7E]">
             <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
             <span>
@@ -1025,7 +1025,7 @@ export default function SchoolRegistration({
       <form onSubmit={handleSubmit} className="space-y-8">
         {/* ================= STEP 1: PERSONAL & GUARDIAN DETAILS ================= */}
         {step === 1 && (
-          <div className="bg-[#2E3B2F] border border-[#C9A86A]/40 p-6 sm:p-8 space-y-6 shadow-xl">
+          <div className="bg-[#2E3B2F] border border-[#C9A86A]/40 p-4 sm:p-8 space-y-6 shadow-xl">
             <div className="border-b border-[#C9A86A]/20 pb-4">
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C9A86A] block">
                 STAGE I &bull; CANDIDATE PROFILE
@@ -1187,7 +1187,7 @@ export default function SchoolRegistration({
               <button
                 type="button"
                 onClick={handleNext}
-                className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#C9A86A] text-[#1A1F1A] font-sans font-bold text-xs uppercase tracking-wider hover:bg-[#bfa060] transition-colors cursor-pointer shadow-md"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 sm:py-2.5 bg-[#C9A86A] text-[#1A1F1A] font-sans font-bold text-xs uppercase tracking-wider hover:bg-[#bfa060] transition-colors cursor-pointer shadow-md"
               >
                 <span>Continue to School &amp; Documents</span>
                 <ChevronRight className="h-4 w-4" />
@@ -1198,7 +1198,7 @@ export default function SchoolRegistration({
 
         {/* ================= STEP 2: SCHOOL & MANDATORY CLEARANCE DOCUMENTS ================= */}
         {step === 2 && (
-          <div className="bg-[#2E3B2F] border border-[#C9A86A]/40 p-6 sm:p-8 space-y-6 shadow-xl">
+          <div className="bg-[#2E3B2F] border border-[#C9A86A]/40 p-4 sm:p-8 space-y-6 shadow-xl">
             <div className="border-b border-[#C9A86A]/20 pb-4">
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C9A86A] block">
                 STAGE II &bull; ACADEMIC &amp; MANDATORY IDENTIFICATION
@@ -1261,7 +1261,7 @@ export default function SchoolRegistration({
 
               {/* Aadhaar or Passport Number */}
               <div className="sm:col-span-2">
-                <div className="flex items-center justify-between mb-1">
+                <div className="flex flex-wrap items-center justify-between gap-1 mb-1">
                   <label className="block font-sans text-xs uppercase tracking-wider text-[#C9A86A] font-semibold">
                     Aadhaar Number or Passport Number *
                   </label>
@@ -1351,11 +1351,11 @@ export default function SchoolRegistration({
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-4 border-t border-[#C9A86A]/20">
+            <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-[#C9A86A]/20">
               <button
                 type="button"
                 onClick={handlePrev}
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#1A1F1A] border border-[#C9A86A]/40 text-[#EDE6D3] font-sans text-xs uppercase tracking-wider hover:border-[#C9A86A] transition-colors cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#1A1F1A] border border-[#C9A86A]/40 text-[#EDE6D3] font-sans text-xs uppercase tracking-wider hover:border-[#C9A86A] transition-colors cursor-pointer"
               >
                 <ChevronLeft className="h-4 w-4" />
                 <span>Back</span>
@@ -1363,7 +1363,7 @@ export default function SchoolRegistration({
               <button
                 type="button"
                 onClick={handleNext}
-                className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#C9A86A] text-[#1A1F1A] font-sans font-bold text-xs uppercase tracking-wider hover:bg-[#bfa060] transition-colors cursor-pointer shadow-md"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#C9A86A] text-[#1A1F1A] font-sans font-bold text-xs uppercase tracking-wider hover:bg-[#bfa060] transition-colors cursor-pointer shadow-md"
               >
                 <span>Continue to Committee Preferences</span>
                 <ChevronRight className="h-4 w-4" />
@@ -1374,7 +1374,7 @@ export default function SchoolRegistration({
 
         {/* ================= STEP 3: COMMITTEE & PORTFOLIO PREFERENCES (3 TOTAL, DROPDOWNS) ================= */}
         {step === 3 && (
-          <div className="bg-[#2E3B2F] border border-[#C9A86A]/40 p-6 sm:p-8 space-y-6 shadow-xl">
+          <div className="bg-[#2E3B2F] border border-[#C9A86A]/40 p-4 sm:p-8 space-y-6 shadow-xl">
             <div className="border-b border-[#C9A86A]/20 pb-4">
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C9A86A] block">
                 STAGE III &bull; COMMITTEES &amp; PORTFOLIO PREFERENCES
@@ -1423,8 +1423,8 @@ export default function SchoolRegistration({
             {/* 3 PREFERENCES CARDS */}
             <div className="space-y-4 pt-2">
               {/* PREFERENCE 1 */}
-              <div className="p-5 bg-[#1A1F1A] border-2 border-[#C9A86A] space-y-4 shadow-md">
-                <div className="flex items-center justify-between border-b border-[#C9A86A]/30 pb-2">
+              <div className="p-4 sm:p-5 bg-[#1A1F1A] border-2 border-[#C9A86A] space-y-4 shadow-md">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#C9A86A]/30 pb-2">
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-[9px] uppercase tracking-widest text-[#1A1F1A] bg-[#C9A86A] font-bold px-2 py-0.5">
                       PREFERENCE 1
@@ -1483,8 +1483,8 @@ export default function SchoolRegistration({
               </div>
 
               {/* PREFERENCE 2 */}
-              <div className="p-5 bg-[#1A1F1A] border border-[#C9A86A]/60 space-y-4 shadow-md">
-                <div className="flex items-center justify-between border-b border-[#C9A86A]/20 pb-2">
+              <div className="p-4 sm:p-5 bg-[#1A1F1A] border border-[#C9A86A]/60 space-y-4 shadow-md">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#C9A86A]/20 pb-2">
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-[9px] uppercase tracking-widest text-[#EDE6D3] bg-[#2E3B2F] border border-[#C9A86A]/40 font-bold px-2 py-0.5">
                       PREFERENCE 2
@@ -1543,8 +1543,8 @@ export default function SchoolRegistration({
               </div>
 
               {/* PREFERENCE 3 */}
-              <div className="p-5 bg-[#1A1F1A] border border-[#C9A86A]/40 space-y-4 shadow-md">
-                <div className="flex items-center justify-between border-b border-[#C9A86A]/20 pb-2">
+              <div className="p-4 sm:p-5 bg-[#1A1F1A] border border-[#C9A86A]/40 space-y-4 shadow-md">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#C9A86A]/20 pb-2">
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-[9px] uppercase tracking-widest text-[#EDE6D3] bg-[#2E3B2F] border border-[#C9A86A]/40 font-bold px-2 py-0.5">
                       PREFERENCE 3
@@ -1632,15 +1632,15 @@ export default function SchoolRegistration({
 
 
             {/* Delegate Socials Night Option Card */}
-            <div className={`p-5 border-2 transition-all space-y-3 ${formData.attendingSocials ? "bg-[#233124] border-[#C9A86A]" : "bg-[#1A1F1A] border-[#8A9A7E]/40 hover:border-[#C9A86A]/60"}`}>
-              <div className="flex items-start justify-between gap-4">
+            <div className={`p-4 sm:p-5 border-2 transition-all space-y-3 ${formData.attendingSocials ? "bg-[#233124] border-[#C9A86A]" : "bg-[#1A1F1A] border-[#8A9A7E]/40 hover:border-[#C9A86A]/60"}`}>
+              <div className="flex flex-col sm:flex-row items-start justify-between gap-3 sm:gap-4">
                 <div className="flex items-start gap-3">
                   <input
                     type="checkbox"
                     id="schoolSocialsCheckbox"
                     checked={formData.attendingSocials}
                     onChange={(e) => setFormData(prev => ({ ...prev, attendingSocials: e.target.checked }))}
-                    className="mt-1 h-4 w-4 rounded-none accent-[#C9A86A] cursor-pointer"
+                    className="mt-1 h-4 w-4 rounded-none accent-[#C9A86A] cursor-pointer shrink-0"
                   />
                   <div>
                     <label htmlFor="schoolSocialsCheckbox" className="font-serif text-base text-[#EDE6D3] font-medium cursor-pointer block">
@@ -1665,7 +1665,7 @@ export default function SchoolRegistration({
                     </div>
                   </div>
                 </div>
-                <div className="text-right shrink-0">
+                <div className="text-left sm:text-right shrink-0 pl-7 sm:pl-0">
                   <span className="font-serif text-xl font-bold text-[#C9A86A]">
                     ₹{calculatedFee}
                   </span>
@@ -1718,11 +1718,11 @@ export default function SchoolRegistration({
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-4 border-t border-[#C9A86A]/20">
+            <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-[#C9A86A]/20">
               <button
                 type="button"
                 onClick={handlePrev}
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#1A1F1A] border border-[#C9A86A]/40 text-[#EDE6D3] font-sans text-xs uppercase tracking-wider hover:border-[#C9A86A] transition-colors cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#1A1F1A] border border-[#C9A86A]/40 text-[#EDE6D3] font-sans text-xs uppercase tracking-wider hover:border-[#C9A86A] transition-colors cursor-pointer"
               >
                 <ChevronLeft className="h-4 w-4" />
                 <span>Back</span>
@@ -1731,7 +1731,7 @@ export default function SchoolRegistration({
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex items-center gap-2 px-8 py-3 bg-[#C9A86A] text-[#1A1F1A] font-sans font-bold text-xs uppercase tracking-wider hover:bg-[#bfa060] transition-colors cursor-pointer shadow-lg disabled:opacity-50"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3 bg-[#C9A86A] text-[#1A1F1A] font-sans font-bold text-xs uppercase tracking-wider hover:bg-[#bfa060] transition-colors cursor-pointer shadow-lg disabled:opacity-50"
               >
                 <CheckSquare className="h-4 w-4" />
                 <span>{loading ? "Lodging Registration..." : "Submit School Registration"}</span>

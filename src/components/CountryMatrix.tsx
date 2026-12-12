@@ -184,27 +184,27 @@ export default function CountryMatrix({ onSelectPreference }: CountryMatrixProps
           </p>
 
           {/* View Mode Toggle */}
-          <div className="mt-6 inline-flex items-center gap-1 border border-[#C9A86A]/30 bg-[#2E3B2F] p-1 shadow-md">
+          <div className="mt-6 flex flex-wrap sm:inline-flex items-center gap-1 border border-[#C9A86A]/30 bg-[#2E3B2F] p-1 shadow-md w-full sm:w-auto">
             <button
               onClick={() => setViewMode("ledger")}
-              className={`flex items-center gap-1.5 px-4 py-1.5 text-xs font-sans uppercase tracking-[0.15em] transition-all cursor-pointer ${
+              className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 sm:py-1.5 text-[11px] sm:text-xs font-sans uppercase tracking-[0.12em] sm:tracking-[0.15em] transition-all cursor-pointer ${
                 viewMode === "ledger"
                   ? "bg-[#C9A86A] text-[#1A1F1A] font-semibold"
                   : "text-[#EDE6D3]/70 hover:text-[#EDE6D3]"
               }`}
             >
-              <Table className="h-3.5 w-3.5" />
+              <Table className="h-3.5 w-3.5 shrink-0" />
               Archival Ledger
             </button>
             <button
               onClick={() => setViewMode("constellation")}
-              className={`flex items-center gap-1.5 px-4 py-1.5 text-xs font-sans uppercase tracking-[0.15em] transition-all cursor-pointer ${
+              className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 sm:py-1.5 text-[11px] sm:text-xs font-sans uppercase tracking-[0.12em] sm:tracking-[0.15em] transition-all cursor-pointer ${
                 viewMode === "constellation"
                   ? "bg-[#C9A86A] text-[#1A1F1A] font-semibold"
                   : "text-[#EDE6D3]/70 hover:text-[#EDE6D3]"
               }`}
             >
-              <Sparkles className="h-3.5 w-3.5" />
+              <Sparkles className="h-3.5 w-3.5 shrink-0" />
               Satellite Carousel
             </button>
           </div>
@@ -221,9 +221,9 @@ export default function CountryMatrix({ onSelectPreference }: CountryMatrixProps
         ) : (
           <>
             {/* Filter Controls Panel */}
-            <div className="border border-[#C9A86A]/30 bg-[#2E3B2F] p-5 mb-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between text-left shadow-md">
+            <div className="border border-[#C9A86A]/30 bg-[#2E3B2F] p-4 sm:p-5 mb-6 sm:mb-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between text-left shadow-md">
               {/* Search Box */}
-              <div className="relative flex-1 max-w-md">
+              <div className="relative w-full lg:flex-1 lg:max-w-md">
                 <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8A9A7E]" />
                 <input
                   type="text"
@@ -288,13 +288,19 @@ export default function CountryMatrix({ onSelectPreference }: CountryMatrixProps
               </div>
             </div>
 
+            {/* Mobile Horizontal Scroll Hint */}
+            <div className="md:hidden mb-2 flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-[#8A9A7E]">
+              <span>Swipe table horizontally to view all councils &rarr;</span>
+              <span>{filteredMatrix.length} nations</span>
+            </div>
+
             {/* Matrix Table */}
             <div className="overflow-x-auto border border-[#C9A86A]/30 bg-[#2E3B2F] shadow-xl">
               <table className="w-full min-w-[900px] border-collapse text-left font-sans text-xs">
                 <thead>
                   <tr className="border-b border-[#C9A86A]/30 bg-[#1A1F1A] font-sans text-[10px] uppercase tracking-[0.18em] text-[#C9A86A]">
-                    <th className="px-4 py-4 font-semibold flex items-center gap-2">
-                      <Globe className="h-4 w-4 text-[#C9A86A]" />
+                    <th className="sticky left-0 z-20 bg-[#1A1F1A] px-3 sm:px-4 py-4 font-semibold flex items-center gap-2 border-r border-[#C9A86A]/20">
+                      <Globe className="h-4 w-4 text-[#C9A86A] shrink-0" />
                       Nation / Portfolio
                     </th>
                     <th className={`px-3 py-4 font-semibold ${activeCommitteeCol === "uncopuos" ? "bg-[#C9A86A]/10 text-[#EDE6D3]" : ""}`}>
@@ -344,7 +350,7 @@ export default function CountryMatrix({ onSelectPreference }: CountryMatrixProps
                         key={row.country}
                         className="hover:bg-[#1A1F1A]/50 transition-colors"
                       >
-                        <td className="px-4 py-3.5 font-serif text-sm text-[#EDE6D3] font-normal whitespace-nowrap">
+                        <td className="sticky left-0 z-10 bg-[#2E3B2F] px-3 sm:px-4 py-3.5 font-serif text-xs sm:text-sm text-[#EDE6D3] font-normal whitespace-nowrap border-r border-[#C9A86A]/15 max-w-[140px] sm:max-w-none truncate">
                           {row.country}
                         </td>
 
