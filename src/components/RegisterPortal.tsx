@@ -35,7 +35,8 @@ import { motion, AnimatePresence } from "motion/react";
 import Registration, { PRIORITY_REGISTRATIONS_OPEN } from "./Registration";
 import SchoolRegistration from "./SchoolRegistration";
 import UNGARegistration from "./UNGARegistration";
-import FirstRoundRegistration from "./FirstRoundRegistration";
+// FirstRoundRegistration.tsx is intentionally left untouched; swapped with FirstRoundClosedPlaceholder while First Round is closed.
+import FirstRoundClosedPlaceholder from "./FirstRoundClosedPlaceholder";
 import { School } from "lucide-react";
 
 export const EB_REGISTRATIONS_OPEN = false;
@@ -232,7 +233,7 @@ export default function RegisterPortal({
               CONVOCATION DISPATCH • 14TH EDITION
             </span>
             <span className="font-sans text-[9px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.2em] text-[#C9A86A] border border-[#C9A86A]/40 bg-[#C9A86A]/10 px-2.5 py-1 font-semibold leading-relaxed">
-              FIRST ROUND (COLLEGE) OPEN • SCHOOL ROUND OPEN • UNGA ONLINE OPEN • CA OPEN
+              FIRST ROUND (COLLEGE) CLOSED • SCHOOL ROUND OPEN • UNGA ONLINE OPEN • CA OPEN
             </span>
           </div>
 
@@ -243,7 +244,7 @@ export default function RegisterPortal({
 
           <p className="font-sans text-xs sm:text-sm text-[#EDE6D3]/80 leading-relaxed font-light">
             Welcome to the official registration portal of <strong className="text-[#EDE6D3]">IIST Model United Nations 2027</strong>.
-            <span className="text-[#C9A86A] font-semibold"> First Round applications for college &amp; university delegates</span> (₹1,299 with live Country Matrix), school delegate registrations (Classes 8&ndash;12, ₹999), and <span className="text-[#C9A86A] font-medium">UNGA (Online Committee)</span> are now active with rolling allocations. You can also join the prestigious <span className="text-[#8BA06F] font-medium">Campus Ambassador Network</span> to represent IISTMUN at your college.
+            <span className="text-rose-300 font-semibold"> First Round applications for college &amp; university delegates are now closed.</span> School delegate registrations (Classes 8&ndash;12, ₹999) and <span className="text-[#C9A86A] font-medium">UNGA (Online Committee)</span> are active with rolling allocations. You can also join the prestigious <span className="text-[#8BA06F] font-medium">Campus Ambassador Network</span> to represent IISTMUN at your college.
           </p>
 
           <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-2.5 sm:gap-4 text-xs font-mono text-[#8A9A7E]">
@@ -287,8 +288,8 @@ export default function RegisterPortal({
               SECTION 1 &bull; FIRST ROUND
             </span>
             <div className="flex items-center gap-1.5 shrink-0">
-              <span className="font-mono text-[9px] uppercase tracking-wider text-[#1A1F1A] bg-[#C9A86A] font-bold px-2 py-0.5">
-                NOW OPEN
+              <span className="font-mono text-[9px] uppercase tracking-wider text-rose-300 bg-rose-950/70 border border-rose-500/40 font-bold px-2 py-0.5">
+                CLOSED
               </span>
               <GraduationCap className={`h-5 w-5 ${selectedForm === "first-round" ? "text-[#C9A86A]" : "text-[#8A9A7E]"}`} />
             </div>
@@ -297,7 +298,7 @@ export default function RegisterPortal({
             First Round Registration
           </h2>
           <p className="font-sans text-xs text-[#8A9A7E] mt-1 leading-relaxed">
-            College &amp; Higher &bull; ₹1,299 Base Fee &bull; Live Country Matrix.
+            College &amp; Higher &bull; Intake Closed.
           </p>
 
           {selectedForm === "first-round" && (
@@ -409,9 +410,9 @@ export default function RegisterPortal({
         </button>
       </div>
 
-      {/* SECTION 1: FIRST ROUND REGISTRATION FORM (COLLEGE & HIGHER) */}
+      {/* SECTION 1: FIRST ROUND REGISTRATION CLOSED PLACEHOLDER */}
       {selectedForm === "first-round" && (
-        <FirstRoundRegistration
+        <FirstRoundClosedPlaceholder
           embedded={true}
           initialPreference={initialPreference}
           clearInitialPreference={clearInitialPreference}

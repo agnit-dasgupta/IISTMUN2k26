@@ -55,12 +55,13 @@ export default function MarqueeTicker({ setActiveTab }: MarqueeTickerProps) {
       highlight: false
     },
     {
-      badge: "FIRST ROUND",
-      lead: "First Round Registrations open • For university students and above.",
-      cta: "Register for First Round",
+      badge: "FIRST ROUND • CLOSED",
+      lead: "First Round Registrations are now closed • University students and above.",
+      cta: "View Status",
       icon: Star,
       targetTab: "register-portal-first-round",
-      highlight: true
+      highlight: false,
+      closed: true
     }
   ];
 
@@ -76,8 +77,8 @@ export default function MarqueeTicker({ setActiveTab }: MarqueeTickerProps) {
       className="relative z-30 w-full overflow-hidden border-b border-[#C9A86A]/30 bg-[#162117]/95 backdrop-blur-md py-2 sm:py-3 select-none font-sans cursor-pointer group hover:bg-[#1A261B] transition-colors"
       id="live-marquee-ticker"
       role="region"
-      aria-label="Announcement: UNGA (Online Committee) and Campus Ambassador registrations are now open; Priority Round registrations are closed"
-      title="UNGA (Online Committee) & Campus Ambassador Registrations Open • Click to view registration portal"
+      aria-label="Announcement: School Round, UNGA (Online Committee), and Campus Ambassador registrations are now open; First Round registrations are closed"
+      title="School Round, UNGA (Online Committee) & Campus Ambassador Registrations Open • First Round Closed"
     >
       {/* Left/Right Edge Gradient Fades for cinematic entry & exit */}
       <div className="pointer-events-none absolute inset-y-0 left-0 w-6 sm:w-20 md:w-28 bg-gradient-to-r from-[#162117] to-transparent z-10" />

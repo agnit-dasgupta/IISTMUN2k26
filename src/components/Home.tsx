@@ -286,30 +286,29 @@ export default function Home({ setActiveTab }: HomeProps) {
                 </div>
               </button>
 
-              {/* Notice 2: First Round Registrations open • For university students and above */}
+              {/* Notice 2: First Round Registrations closed • For university students and above */}
               <button
                 type="button"
                 onClick={() => {
                   setActiveTab("register-portal-first-round");
                   window.scrollTo({ top: 0, behavior: "smooth" });
                 }}
-                className="border border-[#C9A86A]/70 hover:border-[#C9A86A] bg-[#2E3B2F]/80 hover:bg-[#2E3B2F] p-4 sm:p-5 text-left flex items-start gap-3 shadow-lg group transition-all duration-300 cursor-pointer"
+                className="border border-rose-500/40 hover:border-rose-400/70 bg-[#2E3B2F]/60 hover:bg-[#2E3B2F]/80 p-4 sm:p-5 text-left flex items-start gap-3 shadow-lg group transition-all duration-300 cursor-pointer"
               >
                 <span className="relative flex h-2.5 w-2.5 mt-1 shrink-0">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C9A86A] opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#C9A86A]"></span>
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500"></span>
                 </span>
                 <div className="space-y-0.5 min-w-0">
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="font-sans text-[9px] uppercase tracking-[0.2em] text-[#C9A86A] block font-bold">
+                    <span className="font-sans text-[9px] uppercase tracking-[0.2em] text-rose-300 block font-bold">
                       First Round
                     </span>
-                    <span className="text-[8px] font-mono text-[#1A1F1A] bg-[#C9A86A] px-1.5 rounded-none font-bold">
-                      NOW OPEN
+                    <span className="text-[8px] font-mono text-rose-300 bg-rose-950/70 border border-rose-500/40 px-1.5 rounded-none font-bold">
+                      CLOSED
                     </span>
                   </div>
-                  <span className="font-sans text-xs text-[#EDE6D3] font-medium tracking-wide block group-hover:text-[#C9A86A] transition-colors leading-snug">
-                    University Students &amp; Above &bull; ₹1,299
+                  <span className="font-sans text-xs text-[#EDE6D3]/80 font-medium tracking-wide block group-hover:text-rose-200 transition-colors leading-snug">
+                    University Students &amp; Above &bull; Intake Closed
                   </span>
                 </div>
               </button>
